@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { profile } from "../data/portfolio.js";
 
 const LINKS = [
-  { href: "#home", label: "Home" },
-  { href: "#about", label: "About" },
-  { href: "#skills", label: "Skills" },
-  { href: "#projects", label: "Projects" },
-  { href: "#experience", label: "Experience" },
-  { href: "#contact", label: "Contact" },
+  { href: "#home", index: "00", label: "Index" },
+  { href: "#about", index: "01", label: "About" },
+  { href: "#skills", index: "02", label: "Skills" },
+  { href: "#projects", index: "03", label: "Projects" },
+  { href: "#experience", index: "04", label: "Experience" },
+  { href: "#contact", index: "05", label: "Contact" },
 ];
 
 export default function Navbar({ theme, onToggleTheme }) {
@@ -16,12 +16,11 @@ export default function Navbar({ theme, onToggleTheme }) {
   const [active, setActive] = useState("#home");
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 10);
+    const onScroll = () => setScrolled(window.scrollY > 12);
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  // Highlight the nav link of the section currently in view
   useEffect(() => {
     const sections = LINKS.map((l) => document.querySelector(l.href)).filter(Boolean);
     const io = new IntersectionObserver(
@@ -30,13 +29,12 @@ export default function Navbar({ theme, onToggleTheme }) {
           if (e.isIntersecting) setActive("#" + e.target.id);
         });
       },
-      { rootMargin: "-40% 0px -55% 0px" }
+      { rootMargin: "-35% 0px -55% 0px" }
     );
     sections.forEach((s) => io.observe(s));
     return () => io.disconnect();
   }, []);
 
-  // Lock body scroll while the mobile menu is open
   useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
@@ -49,8 +47,10 @@ export default function Navbar({ theme, onToggleTheme }) {
   return (
     <header className={`navbar${scrolled ? " scrolled" : ""}`} id="navbar">
       <nav className="nav-inner container" aria-label="Main navigation">
-        <a href="#home" className="logo" onClick={close}>
-          <span className="logo-dot">{profile.logo}</span>
+        <a href="#home" className="wordmark" onClick={close}>
+          <span className="wordmark-initials">{profile.initials}</span>
+          <span className="wordmark-divider" aria-hidden="true">/</span>
+          <span className="wordmark-name">{profile.name}</span>
         </a>
 
         <ul className={`nav-links${open ? " open" : ""}`} id="navLinks">
@@ -61,6 +61,7 @@ export default function Navbar({ theme, onToggleTheme }) {
                 href={l.href}
                 onClick={close}
               >
+                <span className="nav-index">{l.index}</span>
                 {l.label}
               </a>
             </li>
@@ -71,14 +72,15 @@ export default function Navbar({ theme, onToggleTheme }) {
           <button
             className="theme-toggle"
             onClick={onToggleTheme}
-            aria-label="Toggle dark / light theme"
+            aria-label={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
+            title={`Switch to ${theme === "dark" ? "light" : "dark"} mode`}
           >
             <svg
               className="icon-sun"
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.8"
               strokeLinecap="round"
               aria-hidden="true"
             >
@@ -90,7 +92,7 @@ export default function Navbar({ theme, onToggleTheme }) {
               viewBox="0 0 24 24"
               fill="none"
               stroke="currentColor"
-              strokeWidth="2"
+              strokeWidth="1.8"
               strokeLinecap="round"
               strokeLinejoin="round"
               aria-hidden="true"
@@ -98,17 +100,14 @@ export default function Navbar({ theme, onToggleTheme }) {
               <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
             </svg>
           </button>
-          <a href="#contact" className="btn btn-primary btn-sm nav-cta" onClick={close}>
-            Hire Me
-          </a>
+
           <button
             id="hamburger"
             className={`hamburger${open ? " open" : ""}`}
             onClick={() => setOpen((o) => !o)}
-            aria-label="Open menu"
+            aria-label="Toggle navigation menu"
             aria-expanded={open}
           >
-            <span></span>
             <span></span>
             <span></span>
           </button>
