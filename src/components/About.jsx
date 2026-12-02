@@ -1,12 +1,8 @@
-import { useState } from "react";
 import { profile } from "../data/portfolio.js";
 import Reveal from "./Reveal.jsx";
-import profilePhoto from "../assets/profile.jpg";
+import IdBadge from "./IdBadge.jsx";
 
 export default function About() {
-  const [imgFailed, setImgFailed] = useState(false);
-  const showPhoto = profile.photo && !imgFailed;
-
   return (
     <section id="about" className="section">
       <div className="container">
@@ -24,25 +20,9 @@ export default function About() {
 
         {/* Asymmetric Editorial Spread */}
         <div className="about-editorial-grid">
-          {/* Left Column: Portrait Plate + Specification Table */}
+          {/* Left Column: Physical Interactive ID Badge + Specification Table */}
           <Reveal variant="reveal-left" className="about-dossier">
-            <figure className="portrait-figure">
-              <div className="portrait-frame">
-                {showPhoto ? (
-                  <img
-                    src={profilePhoto}
-                    alt={profile.name}
-                    onError={() => setImgFailed(true)}
-                  />
-                ) : (
-                  <div className="portrait-fallback">{profile.initials}</div>
-                )}
-              </div>
-              <figcaption className="portrait-caption">
-                <span>FIG. 01 — {profile.name.toUpperCase()}</span>
-                <span>BS APPLIED MATHEMATICS</span>
-              </figcaption>
-            </figure>
+            <IdBadge />
 
             <dl className="spec-ledger">
               {profile.specs.map((spec) => (
