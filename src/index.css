@@ -726,7 +726,7 @@ html[data-theme="light"] .icon-moon {
 /* Lanyard SVG container overlapping the top die-cut slot of the ID card */
 .id-lanyard-wrap {
   width: 100%;
-  margin-bottom: -23px;
+  margin-bottom: -21px;
   position: relative;
   z-index: 4;
   pointer-events: none;
@@ -757,10 +757,13 @@ html[data-theme="light"] .icon-moon {
   box-shadow: 0 0 0 2px var(--accent), 0 16px 32px -14px rgba(32, 32, 32, 0.22);
 }
 
+/* Grid-stacked 3D flipper: both faces share grid-area 1 / 1 in normal flow
+   so the card sizes naturally to its content and never clips or overflows */
 .id-card-flipper {
-  position: relative;
+  display: grid;
+  grid-template-columns: 100%;
+  align-items: stretch;
   width: 100%;
-  min-height: 436px;
   transform-style: preserve-3d;
   transform: rotateX(var(--tilt-rx, 0deg))
     rotateY(calc(var(--tilt-ry, 0deg) + var(--flip-ry, 0deg)));
@@ -773,20 +776,20 @@ html[data-theme="light"] .icon-moon {
 
 /* Shared Physical Card Stock Surface (Front & Back) */
 .id-card-face {
-  position: absolute;
-  inset: 0;
+  grid-area: 1 / 1;
+  position: relative;
   width: 100%;
-  height: 100%;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   background-color: #FAF8F4;
   color: #202020;
   border: 1px solid #202020;
   border-radius: 6px;
-  padding: 0.7rem 1.15rem 0.9rem;
+  padding: 0.6rem 1.05rem 0.72rem;
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  gap: 0.5rem;
   box-shadow:
     0 14px 28px -14px rgba(32, 32, 32, 0.2),
     0 3px 7px -2px rgba(32, 32, 32, 0.08),
@@ -805,16 +808,21 @@ html[data-theme="light"] .icon-moon {
   transform: rotateY(180deg);
 }
 
+.id-face-top {
+  display: flex;
+  flex-direction: column;
+}
+
 /* Punched Die-Cut Slot at the Top of the Card */
 .id-slot-area {
   display: flex;
   justify-content: center;
-  padding-bottom: 0.45rem;
+  padding-bottom: 0.38rem;
 }
 
 .id-diecut-slot {
-  width: 54px;
-  height: 9px;
+  width: 52px;
+  height: 8px;
   border-radius: 99px;
   background-color: var(--bg);
   border: 1px solid #202020;
@@ -826,65 +834,52 @@ html[data-theme="light"] .icon-moon {
 
 .id-clip-tip {
   width: 12px;
-  height: 5px;
+  height: 4.5px;
   background: linear-gradient(180deg, #9A968D 0%, #6E6C65 100%);
   border-radius: 0 0 1.5px 1.5px;
 }
 
-/* Front Header */
+/* Compact Front Header */
 .id-front-header {
-  border-top: 1.5px solid #202020;
-  border-bottom: 1px solid #DDD9D0;
-  padding: 0.42rem 0 0.38rem;
-}
-
-.id-header-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
+  border-top: 1.5px solid #202020;
+  border-bottom: 1px solid #DDD9D0;
+  padding: 0.32rem 0;
 }
 
 .id-issuer {
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   font-weight: 500;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   color: #202020;
 }
 
 .id-edition-pill {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 500;
   letter-spacing: 0.06em;
-  padding: 0.08rem 0.38rem;
+  padding: 0.06rem 0.36rem;
   background-color: #B65C3A;
   color: #FAF8F4;
 }
 
-.id-header-sub {
-  display: flex;
-  justify-content: space-between;
-  margin-top: 0.16rem;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  color: #77766F;
-}
-
-/* Portrait Photo Section */
+/* Portrait Photo Section (~18% reduced height while preserving natural aspect ratio) */
 .id-photo-section {
   display: grid;
-  grid-template-columns: 1fr 18px;
-  gap: 0.45rem;
+  grid-template-columns: 1fr 16px;
+  gap: 0.4rem;
   align-items: stretch;
-  margin: 0.45rem 0;
+  margin: 0.38rem 0;
 }
 
 .id-photo-window {
   width: 100%;
-  aspect-ratio: 4 / 3.55;
+  aspect-ratio: 4 / 2.92;
   background-color: #FFFFFF;
   border: 1px solid #202020;
   overflow: hidden;
@@ -895,16 +890,16 @@ html[data-theme="light"] .icon-moon {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: center 47%;
-  /* Crops only the outer dark/purple circle frame baked into profile.jpg
-     while keeping 100% of the formal studio portrait natural and intact */
-  transform: scale(1.36);
+  object-position: center 44%;
+  /* Preserves natural portrait aspect ratio while trimming only the outer
+     baked-in dark/purple circle border from profile.jpg */
+  transform: scale(1.34);
   filter: contrast(1.02);
   transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .id-card-scene:hover .id-photo-img {
-  transform: scale(1.39);
+  transform: scale(1.37);
 }
 
 .id-photo-fallback {
@@ -913,7 +908,7 @@ html[data-theme="light"] .icon-moon {
   display: grid;
   place-items: center;
   font-family: var(--font-head);
-  font-size: 2.4rem;
+  font-size: 2.1rem;
   font-weight: 600;
   color: #202020;
   background-color: #F5F3EE;
@@ -924,9 +919,9 @@ html[data-theme="light"] .icon-moon {
   flex-direction: column;
   align-items: center;
   justify-content: space-between;
-  padding: 0.15rem 0;
+  padding: 0.1rem 0;
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.52rem;
   letter-spacing: 0.1em;
   color: #77766F;
   writing-mode: vertical-rl;
@@ -936,28 +931,30 @@ html[data-theme="light"] .icon-moon {
   width: 1px;
   flex: 1;
   background-color: #DDD9D0;
-  margin: 0.35rem 0;
+  margin: 0.25rem 0;
 }
 
-/* Primary Holder Identity Block */
+/* Full Name & Degree */
 .id-identity-block {
   border-top: 1px solid #202020;
-  padding-top: 0.42rem;
+  padding-top: 0.36rem;
+  padding-bottom: 0.34rem;
 }
 
 .id-field-caption {
   display: block;
   font-family: var(--font-mono);
   font-size: 0.56rem;
-  letter-spacing: 0.1em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
-  color: #77766F;
-  margin-bottom: 0.1rem;
+  color: #B65C3A;
+  font-weight: 500;
+  margin-bottom: 0.16rem;
 }
 
 .id-holder-name {
   font-family: var(--font-head);
-  font-size: 1.24rem;
+  font-size: 1.18rem;
   font-weight: 700;
   letter-spacing: -0.03em;
   color: #202020;
@@ -966,61 +963,49 @@ html[data-theme="light"] .icon-moon {
 
 .id-holder-degree {
   font-family: var(--font-mono);
-  font-size: 0.72rem;
+  font-size: 0.7rem;
   font-weight: 500;
   color: #B65C3A;
-  margin-top: 0.14rem;
+  margin-top: 0.12rem;
 }
 
-/* 2x2 Swiss Metadata Grid on ID Card */
-.id-meta-grid {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
+/* Front Information Rows: Location & Availability Status */
+.id-front-rows {
   border-top: 1px solid #DDD9D0;
   border-bottom: 1px solid #202020;
-  margin-top: 0.4rem;
 }
 
-.id-meta-cell {
-  padding: 0.32rem 0.25rem;
+.id-front-row {
+  display: grid;
+  grid-template-columns: 74px 1fr;
+  align-items: baseline;
+  gap: 0.5rem;
+  padding: 0.3rem 0;
   border-bottom: 1px solid #DDD9D0;
 }
 
-.id-meta-cell:nth-child(odd) {
-  border-right: 1px solid #DDD9D0;
-  padding-left: 0;
-}
-
-.id-meta-cell:nth-child(even) {
-  padding-left: 0.55rem;
-}
-
-.id-meta-cell:nth-last-child(-n + 2) {
+.id-front-row:last-child {
   border-bottom: none;
 }
 
-.id-meta-cell dt {
+.id-front-row dt {
   font-family: var(--font-mono);
-  font-size: 0.54rem;
+  font-size: 0.56rem;
   letter-spacing: 0.08em;
   color: #77766F;
 }
 
-.id-meta-cell dd {
+.id-front-row dd {
   font-family: var(--font-mono);
-  font-size: 0.67rem;
+  font-size: 0.68rem;
   font-weight: 500;
   color: #202020;
-  margin-top: 0.05rem;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
 }
 
 .id-status-val {
   display: inline-flex;
   align-items: center;
-  gap: 0.32rem;
+  gap: 0.34rem;
 }
 
 .id-status-dot {
@@ -1037,122 +1022,85 @@ html[data-theme="light"] .icon-moon {
   justify-content: space-between;
   align-items: center;
   gap: 0.5rem;
-  padding-top: 0.38rem;
+  padding-top: 0.15rem;
 }
 
 .id-barcode-svg {
-  width: 128px;
-  height: 16px;
+  width: 118px;
+  height: 14px;
   opacity: 0.85;
 }
 
 .id-flip-hint {
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   font-weight: 500;
   letter-spacing: 0.08em;
   color: #B65C3A;
   white-space: nowrap;
 }
 
-/* ─── Back Face Styling ─── */
+/* ─── Back Face Styling (Introduction, Focus Areas, OJT Experience) ─── */
 .id-back-strip {
   background-color: #202020;
   color: #F5F3EE;
-  margin-inline: -1.15rem;
-  padding: 0.42rem 1.15rem;
+  margin-inline: -1.05rem;
+  padding: 0.34rem 1.05rem;
   display: flex;
   justify-content: space-between;
   align-items: center;
   font-family: var(--font-mono);
-  font-size: 0.6rem;
+  font-size: 0.58rem;
   letter-spacing: 0.09em;
+  margin-bottom: 0.45rem;
 }
 
-.id-back-body {
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 0.75rem 0 0.5rem;
+.id-back-section {
+  padding: 0.44rem 0;
+  border-bottom: 1px solid #DDD9D0;
+}
+
+.id-back-section-last {
+  border-bottom: none;
+  padding-bottom: 0.2rem;
 }
 
 .id-back-intro {
-  font-size: 0.8rem;
-  line-height: 1.52;
+  font-size: 0.77rem;
+  line-height: 1.48;
   color: #202020;
-  margin-top: 0.25rem;
-  padding-bottom: 0.65rem;
-  border-bottom: 1px solid #DDD9D0;
 }
 
-.id-back-specs {
-  display: flex;
-  flex-direction: column;
+.id-back-detail {
+  font-size: 0.78rem;
+  font-weight: 600;
+  line-height: 1.38;
+  color: #202020;
 }
 
-.id-back-row {
-  display: grid;
-  grid-template-columns: 78px 1fr;
-  gap: 0.5rem;
-  padding: 0.38rem 0;
-  border-bottom: 1px solid #DDD9D0;
+.id-back-sub {
+  display: block;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
-}
-
-.id-back-row dt {
+  font-size: 0.62rem;
+  font-weight: 400;
   color: #77766F;
-  letter-spacing: 0.06em;
-}
-
-.id-back-row dd {
-  color: #202020;
-  font-weight: 500;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-}
-
-.id-signature-box {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-top: 0.55rem;
-  padding: 0.45rem 0.6rem;
-  background-color: #F5F3EE;
-  border: 1px solid #DDD9D0;
-}
-
-.id-sign-script {
-  font-family: Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: 0.98rem;
-  color: #202020;
-  letter-spacing: 0.01em;
-  margin-top: 0.08rem;
-}
-
-.id-stamp {
-  font-family: var(--font-mono);
-  font-size: 0.7rem;
-  font-weight: 500;
-  padding: 0.2rem 0.42rem;
-  border: 1px solid #B65C3A;
-  color: #B65C3A;
-  letter-spacing: 0.06em;
+  margin-top: 0.16rem;
+  line-height: 1.4;
 }
 
 .id-back-footer {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding-top: 0.45rem;
+  padding-top: 0.4rem;
   border-top: 1px solid #202020;
-  font-family: var(--font-mono);
-  font-size: 0.58rem;
-  letter-spacing: 0.08em;
-  color: #77766F;
+}
+
+.id-sign-inline {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: 0.88rem;
+  color: #202020;
 }
 
 .id-stage-caption {
@@ -1161,9 +1109,9 @@ html[data-theme="light"] .icon-moon {
   display: flex;
   justify-content: space-between;
   gap: 0.5rem;
-  padding-top: 0.75rem;
+  padding-top: 0.65rem;
   font-family: var(--font-mono);
-  font-size: 0.64rem;
+  font-size: 0.62rem;
   letter-spacing: 0.06em;
   color: var(--muted);
 }
