@@ -1,8 +1,7 @@
 import { useState } from "react";
 import { profile } from "../data/portfolio.js";
 import Reveal from "./Reveal.jsx";
-import Counter from "./Counter.jsx";
-import profilePhoto from "../assets/profile.jpg"; // ✏️ your photo lives here
+import profilePhoto from "../assets/profile.jpg";
 
 export default function About() {
   const [imgFailed, setImgFailed] = useState(false);
@@ -11,57 +10,80 @@ export default function About() {
   return (
     <section id="about" className="section">
       <div className="container">
-        <div className="section-head reveal">
-          <span className="eyebrow">01 · About Me</span>
-          <h2>
-            Turning ideas into <span className="grad">working software</span>
-          </h2>
+        {/* Swiss Section Header */}
+        <div className="section-header-grid reveal">
+          <div className="section-index-col">
+            <span className="section-index">01 / About</span>
+          </div>
+          <div className="section-title-col">
+            <h2 className="section-heading">
+              Analytical foundations applied to practical software.
+            </h2>
+          </div>
         </div>
 
-        <div className="about-grid">
-          <Reveal variant="reveal-left" className="about-card">
-            <div className="avatar-md">
-              {showPhoto ? (
-                <img src={profilePhoto} alt={profile.name} onError={() => setImgFailed(true)} />
-              ) : (
-                profile.initials
-              )}
-            </div>
-            <h3>{profile.name}</h3>
-            <p className="role-line">{profile.tagline}</p>
-            <div className="about-badges">
-              {profile.badges.map((b) => (
-                <span className="badge-chip" key={b}>
-                  {b}
-                </span>
+        {/* Asymmetric Editorial Spread */}
+        <div className="about-editorial-grid">
+          {/* Left Column: Portrait Plate + Specification Table */}
+          <Reveal variant="reveal-left" className="about-dossier">
+            <figure className="portrait-figure">
+              <div className="portrait-frame">
+                {showPhoto ? (
+                  <img
+                    src={profilePhoto}
+                    alt={profile.name}
+                    onError={() => setImgFailed(true)}
+                  />
+                ) : (
+                  <div className="portrait-fallback">{profile.initials}</div>
+                )}
+              </div>
+              <figcaption className="portrait-caption">
+                <span>FIG. 01 — {profile.name.toUpperCase()}</span>
+                <span>BS APPLIED MATHEMATICS</span>
+              </figcaption>
+            </figure>
+
+            <dl className="spec-ledger">
+              {profile.specs.map((spec) => (
+                <div className="spec-row" key={spec.label}>
+                  <dt>{spec.label}</dt>
+                  <dd>{spec.value}</dd>
+                </div>
               ))}
-            </div>
-            <a href="#contact" className="btn btn-primary btn-sm">
-              Let's work together
-            </a>
+            </dl>
           </Reveal>
 
-          <div className="about-text">
+          {/* Right Column: Editorial Copy + Core Pillars */}
+          <div className="about-narrative">
             <Reveal variant="reveal-right">
-              {profile.about.map((p, i) => (
-                <p key={i}>{p}</p>
-              ))}
-              <ul className="about-facts">
-                {profile.facts.map((f) => (
-                  <li key={f.label}>
-                    <span>{f.icon}</span> {f.label}
-                  </li>
+              <p className="editorial-pullquote">{profile.aboutLead}</p>
+
+              <div className="editorial-prose">
+                {profile.about.map((paragraph, i) => (
+                  <p key={i}>{paragraph}</p>
                 ))}
-              </ul>
+              </div>
             </Reveal>
 
-            <div className="stats-row">
-              {profile.stats.map((s, i) => (
-                <Reveal as="div" className="stat-card" key={s.label} delay={i * 0.08}>
-                  <Counter value={s.value} suffix={s.suffix} />
-                  <div className="stat-label">{s.label}</div>
-                </Reveal>
-              ))}
+            <div className="pillars-section">
+              <div className="pillars-header">
+                <span className="mono-label">Core Focus &amp; Approach</span>
+              </div>
+              <div className="pillars-grid">
+                {profile.pillars.map((pillar, i) => (
+                  <Reveal
+                    as="article"
+                    className="pillar-cell"
+                    key={pillar.index}
+                    delay={i * 0.06}
+                  >
+                    <span className="pillar-num">{pillar.index}</span>
+                    <h3 className="pillar-title">{pillar.title}</h3>
+                    <p className="pillar-detail">{pillar.detail}</p>
+                  </Reveal>
+                ))}
+              </div>
             </div>
           </div>
         </div>

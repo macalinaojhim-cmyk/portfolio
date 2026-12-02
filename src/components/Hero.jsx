@@ -1,128 +1,103 @@
-import { useEffect, useState } from "react";
-import { profile } from "../data/portfolio.js";
-import { BrandIcon, UiIcons } from "./Icons.jsx";
-import profilePhoto from "../assets/profile.jpg"; // ✏️ your photo lives here
-
-/** Typewriter effect for the hero role line. */
-function useTypewriter(words) {
-  const [text, setText] = useState("");
-
-  useEffect(() => {
-    let wordIdx = 0;
-    let charIdx = 0;
-    let deleting = false;
-    let timer;
-
-    const tick = () => {
-      const word = words[wordIdx];
-      charIdx += deleting ? -1 : 1;
-      setText(word.slice(0, charIdx));
-
-      let delay = deleting ? 40 : 85;
-      if (!deleting && charIdx === word.length) {
-        delay = 1600;
-        deleting = true;
-      } else if (deleting && charIdx === 0) {
-        deleting = false;
-        wordIdx = (wordIdx + 1) % words.length;
-        delay = 350;
-      }
-      timer = setTimeout(tick, delay);
-    };
-    tick();
-    return () => clearTimeout(timer);
-  }, [words]);
-
-  return text;
-}
+import { profile, projects } from "../data/portfolio.js";
+import { UiIcons } from "./Icons.jsx";
 
 export default function Hero() {
-  const typed = useTypewriter(profile.roles);
-  const [firstName, ...restName] = profile.name.split(" ");
-  const [imgFailed, setImgFailed] = useState(false);
-  const showPhoto = profile.photo && !imgFailed;
-
   return (
     <section id="home" className="hero">
-      <div className="hero-bg" aria-hidden="true">
-        <div className="blob blob-1"></div>
-        <div className="blob blob-2"></div>
-        <div className="bg-grid"></div>
-      </div>
+      <div className="container">
+        {/* Top Swiss Editorial Masthead Meta Bar */}
+        <div className="hero-meta-bar anim-in" style={{ "--d": ".04s" }}>
+          <div className="meta-cell">
+            <span className="meta-label">Edition</span>
+            <span className="meta-value">{profile.edition}</span>
+          </div>
+          <div className="meta-cell">
+            <span className="meta-label">Discipline</span>
+            <span className="meta-value">BS Applied Mathematics</span>
+          </div>
+          <div className="meta-cell">
+            <span className="meta-label">Location</span>
+            <span className="meta-value">{profile.location}</span>
+          </div>
+          <div className="meta-cell meta-status">
+            <span className="status-indicator" aria-hidden="true"></span>
+            <span className="meta-value">{profile.availability}</span>
+          </div>
+        </div>
 
-      <div className="container hero-grid">
-        <div className="hero-copy">
-          <p className="hero-greeting anim-in" style={{ "--d": ".05s" }}>
-            👋 Hello there, I'm
-          </p>
-          <h1 className="anim-in" style={{ "--d": ".15s" }}>
-            {firstName} <span className="grad">{restName.join(" ")}</span>
-          </h1>
-          <h2 className="hero-role anim-in" style={{ "--d": ".25s" }}>
-            I am <span className="typed">{typed}</span>
-            <span className="caret" aria-hidden="true"></span>
-          </h2>
-          <p className="hero-desc anim-in" style={{ "--d": ".35s" }}>
-            {profile.heroDesc}
-          </p>
-          <div className="hero-actions anim-in" style={{ "--d": ".45s" }}>
-            <a href="#projects" className="btn btn-primary">
-              View My Work
+        {/* Main Asymmetric Editorial Grid */}
+        <div className="hero-editorial-grid">
+          <div className="hero-main">
+            <p className="hero-kicker anim-in" style={{ "--d": ".1s" }}>
+              {profile.name} — Personal Dossier
+            </p>
+            <h1 className="hero-headline anim-in" style={{ "--d": ".16s" }}>
+              I turn problems into <span className="accent-italic">practical solutions.</span>
+            </h1>
+            <p className="hero-lead anim-in" style={{ "--d": ".22s" }}>
+              {profile.heroDesc}
+            </p>
+
+            <div className="hero-links anim-in" style={{ "--d": ".28s" }}>
+              <a href="#projects" className="editorial-link-primary">
+                <span>Read Case Studies</span>
+                <UiIcons.ArrowRight />
+              </a>
+              <a href="#contact" className="editorial-link-secondary">
+                <span>Get in Touch</span>
+              </a>
+            </div>
+          </div>
+
+          {/* Selected Projects Preview (Swiss Index Column) */}
+          <aside
+            className="hero-selected-preview anim-in"
+            style={{ "--d": ".32s" }}
+            aria-label="Selected projects preview"
+          >
+            <div className="preview-header">
+              <span className="mono-label">Selected Works — Index</span>
+              <span className="mono-count">01 — 0{projects.length}</span>
+            </div>
+
+            <ol className="preview-list">
+              {projects.map((p) => (
+                <li key={p.id} className="preview-item">
+                  <a href={`#${p.id}`} className="preview-link">
+                    <div className="preview-top">
+                      <span className="preview-num">{p.index}</span>
+                      <span className="preview-tag">{p.tag}</span>
+                    </div>
+                    <h2 className="preview-title">{p.title}</h2>
+                    <p className="preview-summary">{p.subtitle}</p>
+                    <div className="preview-stack">
+                      {p.tags.slice(0, 4).map((t) => (
+                        <span key={t}>{t}</span>
+                      ))}
+                    </div>
+                  </a>
+                </li>
+              ))}
+            </ol>
+
+            <a href="#projects" className="preview-all-link">
+              <span>View full case studies</span>
               <UiIcons.ArrowRight />
             </a>
-            <a href="#contact" className="btn btn-ghost">
-              Contact Me
-            </a>
-          </div>
-          <div className="hero-socials anim-in" style={{ "--d": ".55s" }}>
-            {profile.socials.map((s) => (
-              <a key={s.name} href={s.href} aria-label={s.label} target="_blank" >
-                <BrandIcon name={s.name} />
-              </a>
-            ))}
-          </div>
+          </aside>
         </div>
 
-        <div className="hero-visual anim-in" style={{ "--d": ".3s" }} aria-hidden="true">
-          <div className="orbit-ring"></div>
-          <div className="avatar-wrap">
-            <div className="avatar-glow"></div>
-            <div className="avatar">
-              {showPhoto ? (
-                <img src={profilePhoto} alt={profile.name} onError={() => setImgFailed(true)} />
-              ) : (
-                <span>{profile.initials}</span>
-              )}
-            </div>
-          </div>
-          <div className="float-card fc-1">
-            <span className="fc-icon">🎓</span>
-            <div>
-              <strong>200+ OJT Hours</strong>
-              <small>HeroApps Software Dev</small>
-            </div>
-          </div>
-          <div className="float-card fc-2">
-            <span className="status-dot"></span>
-            <div>
-              <strong>{profile.availability}</strong>
-              <small>Available for work</small>
-            </div>
-          </div>
-          <div className="float-card fc-3">
-            <span className="fc-icon">🧠</span>
-            <div>
-              <strong>Problem Solver</strong>
-              <small>Self-taught developer</small>
-            </div>
-          </div>
+        {/* Bottom Footer Rule & Subtle Scroll Indicator */}
+        <div className="hero-bottom-bar anim-in" style={{ "--d": ".38s" }}>
+          <a href="#about" className="scroll-indicator" aria-label="Scroll to About section">
+            <span className="mono-label">Scroll to read</span>
+            <UiIcons.ChevronDown />
+          </a>
+          <span className="hero-coordinates mono-label">
+            14.1092° N, 122.9553° E — Camarines Norte, PH
+          </span>
         </div>
       </div>
-
-      <a href="#about" className="scroll-hint" aria-label="Scroll down">
-        <span>Scroll</span>
-        <UiIcons.ChevronDown />
-      </a>
     </section>
   );
 }

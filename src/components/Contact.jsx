@@ -23,121 +23,159 @@ export default function Contact() {
 
     setInvalid(errors);
     if (Object.keys(errors).length > 0) {
-      setStatus("Please fill in the highlighted fields correctly.");
+      setStatus("Please complete all highlighted fields.");
       return;
     }
 
     if (formEndpoint) {
-      // ✏️ Hook up Formspree / EmailJS here — see README for 2-minute setup.
       fetch(formEndpoint, { method: "POST", body: JSON.stringify(form) })
         .then(() => setSent(true))
-        .catch(() => setStatus("Something went wrong — please email me directly."));
+        .catch(() => setStatus("Unable to send right now — please email me directly."));
     } else {
       setSent(true);
     }
   };
 
-  const items = [
-    { type: "mailto", value: contact.email, icon: UiIcons.Mail, small: "Email", strong: contact.email },
-    { type: "tel", value: contact.phone, icon: UiIcons.Phone, small: "Phone", strong: contact.phone },
-  ].filter((i) => i.value);
-
   return (
-    <section id="contact" className="section section-alt">
+    <section id="contact" className="section">
       <div className="container">
-        <div className="contact-grid">
-          <Reveal variant="reveal-left" className="contact-copy">
-            <span className="eyebrow">05 · Contact</span>
-            <h2>
-              Let's build something <span className="grad">amazing</span>
+        <div className="section-header-grid reveal">
+          <div className="section-index-col">
+            <span className="section-index">05 / Contact</span>
+          </div>
+          <div className="section-title-col">
+            <h2 className="section-heading">
+              Available for entry-level opportunities and collaborations.
             </h2>
-            <p className="lead">
-              Have a project in mind, or just want to say hi? My inbox is always open — I
-              usually reply within 24 hours.
+            <p className="section-subcopy">
+              If you are looking for an analytical developer or have a project where
+              mathematics and software intersect, feel free to reach out directly.
             </p>
+          </div>
+        </div>
 
-            <div className="contact-list">
-              {items.map((item) => (
-                <a
-                  className="contact-item"
-                  href={`${item.type}:${item.value}`}
-                  key={item.small}
-                >
-                  <span className="contact-icon">
-                    <item.icon />
-                  </span>
-                  <span>
-                    <small>{item.small}</small>
-                    <strong>{item.strong}</strong>
-                  </span>
-                </a>
-              ))}
-              <div className="contact-item">
-                <span className="contact-icon">
-                  <UiIcons.Pin />
-                </span>
-                <span>
-                  <small>Location</small>
-                  <strong>{contact.location}</strong>
-                </span>
-              </div>
+        <div className="contact-editorial-grid">
+          {/* Left Column: Direct Contact Ledger & Social Index */}
+          <Reveal variant="reveal-left" className="contact-directory">
+            <div className="directory-block">
+              <span className="mono-label">Direct Channels</span>
+              <dl className="contact-dl">
+                <div className="contact-dl-row">
+                  <dt>Email</dt>
+                  <dd>
+                    <a href={`mailto:${contact.email}`} className="contact-direct-link">
+                      {contact.email}
+                    </a>
+                  </dd>
+                </div>
+                <div className="contact-dl-row">
+                  <dt>Phone</dt>
+                  <dd>
+                    <a href={`tel:${contact.phone}`} className="contact-direct-link">
+                      {contact.phone}
+                    </a>
+                  </dd>
+                </div>
+                <div className="contact-dl-row">
+                  <dt>Location</dt>
+                  <dd>{contact.location}</dd>
+                </div>
+              </dl>
             </div>
 
-            <div className="hero-socials">
-              {profile.socials.map((s) => (
-                <a key={s.name} href={s.href} aria-label={s.label}>
-                  <BrandIcon name={s.name} />
-                </a>
-              ))}
+            <div className="directory-block">
+              <span className="mono-label">Profiles &amp; Repositories</span>
+              <ul className="social-index-list">
+                {profile.socials.map((s) => (
+                  <li key={s.name}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="social-index-link"
+                    >
+                      <span className="social-name">
+                        <BrandIcon name={s.name} />
+                        {s.label}
+                      </span>
+                      <span className="social-handle">{s.handle || s.label}</span>
+                      <UiIcons.External />
+                    </a>
+                  </li>
+                ))}
+              </ul>
             </div>
           </Reveal>
 
-          <Reveal variant="reveal-right" className="contact-form-card">
+          {/* Right Column: Clean Architectural Inquiry Form */}
+          <Reveal variant="reveal-right" className="contact-form-panel">
             {!sent ? (
               <>
-                <h3>Send me a message ✉️</h3>
+                <div className="form-panel-header">
+                  <span className="mono-label">Direct Message</span>
+                  <p>Send an inquiry below or write directly to {contact.email}.</p>
+                </div>
+
                 <form id="contactForm" onSubmit={handleSubmit} noValidate>
                   <div className="form-row">
                     <div className={`form-group${invalid.name ? " invalid" : ""}`}>
-                      <label htmlFor="name">Name</label>
+                      <label htmlFor="name">01 / Name</label>
                       <input
-                        type="text" id="name" name="name" placeholder="Jane Doe"
-                        value={form.name} onChange={handleChange} autoComplete="name"
+                        type="text"
+                        id="name"
+                        name="name"
+                        placeholder="Your full name"
+                        value={form.name}
+                        onChange={handleChange}
+                        autoComplete="name"
                       />
                       <span className="error-msg">Please enter your name.</span>
                     </div>
                     <div className={`form-group${invalid.email ? " invalid" : ""}`}>
-                      <label htmlFor="email">Email</label>
+                      <label htmlFor="email">02 / Email</label>
                       <input
-                        type="email" id="email" name="email" placeholder="jane@email.com"
-                        value={form.email} onChange={handleChange} autoComplete="email"
+                        type="email"
+                        id="email"
+                        name="email"
+                        placeholder="name@example.com"
+                        value={form.email}
+                        onChange={handleChange}
+                        autoComplete="email"
                       />
                       <span className="error-msg">Please enter a valid email address.</span>
                     </div>
                   </div>
+
                   <div className={`form-group${invalid.subject ? " invalid" : ""}`}>
-                    <label htmlFor="subject">Subject</label>
+                    <label htmlFor="subject">03 / Subject</label>
                     <input
-                      type="text" id="subject" name="subject" placeholder="Project inquiry"
-                      value={form.subject} onChange={handleChange}
+                      type="text"
+                      id="subject"
+                      name="subject"
+                      placeholder="Role opportunity or project inquiry"
+                      value={form.subject}
+                      onChange={handleChange}
                     />
                     <span className="error-msg">Please add a subject.</span>
                   </div>
+
                   <div className={`form-group${invalid.message ? " invalid" : ""}`}>
-                    <label htmlFor="message">Message</label>
+                    <label htmlFor="message">04 / Message</label>
                     <textarea
-                      id="message" name="message" placeholder="Tell me about your project…"
-                      value={form.message} onChange={handleChange}
+                      id="message"
+                      name="message"
+                      placeholder="Write your message here..."
+                      value={form.message}
+                      onChange={handleChange}
                     ></textarea>
                     <span className="error-msg">Please write a message.</span>
                   </div>
-                  <button
-                    type="submit"
-                    className="btn btn-primary"
-                    style={{ width: "100%", justifyContent: "center" }}
-                  >
-                    Send Message <UiIcons.Send />
+
+                  <button type="submit" className="editorial-submit-btn">
+                    <span>Send Message</span>
+                    <UiIcons.ArrowRight />
                   </button>
+
                   {status && (
                     <div className="form-status show" role="alert">
                       {status}
@@ -147,16 +185,12 @@ export default function Contact() {
               </>
             ) : (
               <div className="form-success show">
-                <div className="success-icon">
-                  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round">
-                    <path d="M20 6 9 17l-5-5" />
-                  </svg>
-                </div>
-                <h4>Message sent! 🎉</h4>
-                <p>Thanks for reaching out — I'll get back to you within 24 hours.</p>
+                <span className="mono-label">Status — Received</span>
+                <h4>Thank you for reaching out.</h4>
+                <p>Your message has been recorded. I typically respond within 24 hours.</p>
                 <button
                   type="button"
-                  className="btn btn-ghost"
+                  className="editorial-link-secondary"
                   onClick={() => {
                     setForm(initialForm);
                     setSent(false);
