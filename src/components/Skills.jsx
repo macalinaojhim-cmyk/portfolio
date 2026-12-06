@@ -7,7 +7,7 @@ export default function Skills() {
       <div className="container">
         <div className="section-header-grid reveal">
           <div className="section-index-col">
-            <span className="section-index">02 / Technical Skills</span>
+            <span className="section-index">Technical Skills</span>
           </div>
           <div className="section-title-col">
             <h2 className="section-heading">
@@ -15,7 +15,7 @@ export default function Skills() {
             </h2>
             <p className="section-subcopy">
               Organized by domain — reflecting the tools I have used across academic
-              coursework, self-directed projects, and my 200-hour internship.
+              coursework, self-directed projects, and my internship.
             </p>
           </div>
         </div>
@@ -26,11 +26,10 @@ export default function Skills() {
             <Reveal
               as="article"
               className="skill-domain-block"
-              key={group.index}
+              key={group.category}
               delay={idx * 0.06}
             >
               <div className="domain-header">
-                <span className="domain-index">{group.index}</span>
                 <div>
                   <h3 className="domain-title">{group.category}</h3>
                   <p className="domain-summary">{group.summary}</p>

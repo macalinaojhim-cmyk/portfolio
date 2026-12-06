@@ -2,12 +2,12 @@ import { useEffect, useState } from "react";
 import { profile } from "../data/portfolio.js";
 
 const LINKS = [
-  { href: "#home", index: "00", label: "Index" },
-  { href: "#about", index: "01", label: "About" },
-  { href: "#skills", index: "02", label: "Skills" },
-  { href: "#projects", index: "03", label: "Projects" },
-  { href: "#experience", index: "04", label: "Experience" },
-  { href: "#contact", index: "05", label: "Contact" },
+  { href: "#home", label: "Home" },
+  { href: "#about", label: "About" },
+  { href: "#skills", label: "Skills" },
+  { href: "#projects", label: "Projects" },
+  { href: "#experience", label: "Experience" },
+  { href: "#contact", label: "Contact" },
 ];
 
 export default function Navbar({ theme, onToggleTheme }) {
@@ -61,7 +61,6 @@ export default function Navbar({ theme, onToggleTheme }) {
                 href={l.href}
                 onClick={close}
               >
-                <span className="nav-index">{l.index}</span>
                 {l.label}
               </a>
             </li>

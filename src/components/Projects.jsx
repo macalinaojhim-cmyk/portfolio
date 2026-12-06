@@ -27,7 +27,7 @@ function CaseStudyVisual({ type, title }) {
 
         {/* Top header bar */}
         <text x="60" y="26" fill="#77766F" fontSize="10" fontFamily="JetBrains Mono, monospace">
-          FIG 01.A — EOQ / ROP INVENTORY REPLENISHMENT MODEL
+          EOQ / ROP INVENTORY REPLENISHMENT MODEL
         </text>
         <text x="600" y="26" fill="#B65C3A" fontSize="10" fontFamily="JetBrains Mono, monospace" textAnchor="end">
           Q* = √(2DS / H)
@@ -89,7 +89,7 @@ function CaseStudyVisual({ type, title }) {
 
       {/* Top header */}
       <text x="48" y="28" fill="#77766F" fontSize="10" fontFamily="JetBrains Mono, monospace">
-        FIG 02.A — TWO-STAGE FLOW SHOP SEQUENCE OPTIMIZATION
+        TWO-STAGE FLOW SHOP SEQUENCE OPTIMIZATION
       </text>
       <text x="592" y="28" fill="#B65C3A" fontSize="10" fontFamily="JetBrains Mono, monospace" textAnchor="end">
         MINIMIZE MAKESPAN (C_max)
@@ -100,7 +100,7 @@ function CaseStudyVisual({ type, title }) {
 
       {/* Section 1: Unoptimized Sequence */}
       <text x="48" y="64" fill="#77766F" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        01 / UNOPTIMIZED ORDER (IDLE BOTTLENECKS)
+        UNOPTIMIZED ORDER (IDLE BOTTLENECKS)
       </text>
 
       <text x="48" y="92" fill="#202020" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
@@ -122,7 +122,6 @@ function CaseStudyVisual({ type, title }) {
       <text x="48" y="122" fill="#202020" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
         LAMINATE
       </text>
-      {/* Idle wait block */}
       <rect x="115" y="108" width="110" height="20" fill="none" stroke="#B65C3A" strokeDasharray="3 3" />
       <text x="170" y="122" fill="#B65C3A" fontSize="8.5" fontFamily="JetBrains Mono, monospace" textAnchor="middle">
         IDLE WAIT
@@ -134,7 +133,7 @@ function CaseStudyVisual({ type, title }) {
       </text>
       <rect x="388" y="108" width="145" height="20" fill="#77766F" />
       <text x="545" y="122" fill="#B65C3A" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        T = 533m
+        END
       </text>
 
       {/* Mid rule */}
@@ -142,7 +141,7 @@ function CaseStudyVisual({ type, title }) {
 
       {/* Section 2: Optimized Sequence */}
       <text x="48" y="176" fill="#B65C3A" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
-        02 / OPTIMIZED SEQUENCE (REDUCED IDLE TIME &amp; EARLIER COMPLETION)
+        OPTIMIZED SEQUENCE (REDUCED IDLE TIME &amp; EARLIER COMPLETION)
       </text>
 
       <text x="48" y="206" fill="#202020" fontSize="9.5" fontFamily="JetBrains Mono, monospace">
@@ -178,7 +177,7 @@ function CaseStudyVisual({ type, title }) {
         JOB A
       </text>
       <text x="470" y="236" fill="#202020" fontSize="9.5" fontFamily="JetBrains Mono, monospace" fontWeight="600">
-        T = 457m (-14.2%)
+        OPTIMAL END
       </text>
 
       {/* Bottom pipeline bar */}
@@ -197,7 +196,7 @@ export default function Projects() {
         {/* Swiss Section Header */}
         <div className="section-header-grid reveal">
           <div className="section-index-col">
-            <span className="section-index">03 / Selected Projects</span>
+            <span className="section-index">Selected Projects</span>
           </div>
           <div className="section-title-col">
             <h2 className="section-heading">
@@ -222,12 +221,9 @@ export default function Projects() {
               {/* Top Case Study Meta Bar */}
               <header className="case-study-header">
                 <div className="case-meta-left">
-                  <span className="case-number">CASE STUDY {project.index}</span>
+                  <span className="case-number">CASE STUDY</span>
                   <span className="case-divider" aria-hidden="true">/</span>
                   <span className="case-category">{project.tag}</span>
-                </div>
-                <div className="case-meta-right">
-                  <span className="case-year">{project.year}</span>
                 </div>
               </header>
 
@@ -272,17 +268,17 @@ export default function Projects() {
               {/* Three-Column Editorial Breakdown: Problem / Solution / Contributions */}
               <div className="case-details-grid">
                 <div className="case-detail-col">
-                  <h4 className="case-col-label">01 / The Problem</h4>
+                  <h4 className="case-col-label">The Problem</h4>
                   <p className="case-col-body">{project.problem}</p>
                 </div>
 
                 <div className="case-detail-col">
-                  <h4 className="case-col-label">02 / Approach &amp; Solution</h4>
+                  <h4 className="case-col-label">Approach &amp; Solution</h4>
                   <p className="case-col-body">{project.solution}</p>
                 </div>
 
                 <div className="case-detail-col">
-                  <h4 className="case-col-label">03 / My Contributions</h4>
+                  <h4 className="case-col-label">My Contributions</h4>
                   <ul className="case-contributions-list">
                     {project.contributions.map((c, i) => (
                       <li key={i}>{c}</li>

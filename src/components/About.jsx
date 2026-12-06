@@ -9,7 +9,7 @@ export default function About() {
         {/* Swiss Section Header */}
         <div className="section-header-grid reveal">
           <div className="section-index-col">
-            <span className="section-index">01 / About</span>
+            <span className="section-index">About</span>
           </div>
           <div className="section-title-col">
             <h2 className="section-heading">
@@ -55,10 +55,9 @@ export default function About() {
                   <Reveal
                     as="article"
                     className="pillar-cell"
-                    key={pillar.index}
+                    key={pillar.title}
                     delay={i * 0.06}
                   >
-                    <span className="pillar-num">{pillar.index}</span>
                     <h3 className="pillar-title">{pillar.title}</h3>
                     <p className="pillar-detail">{pillar.detail}</p>
                   </Reveal>

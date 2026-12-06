@@ -56,8 +56,7 @@ export default function Hero() {
             aria-label="Selected projects preview"
           >
             <div className="preview-header">
-              <span className="mono-label">Selected Works — Index</span>
-              <span className="mono-count">01 — 0{projects.length}</span>
+              <span className="mono-label">Selected Works</span>
             </div>
 
             <ol className="preview-list">
@@ -65,7 +64,6 @@ export default function Hero() {
                 <li key={p.id} className="preview-item">
                   <a href={`#${p.id}`} className="preview-link">
                     <div className="preview-top">
-                      <span className="preview-num">{p.index}</span>
                       <span className="preview-tag">{p.tag}</span>
                     </div>
                     <h2 className="preview-title">{p.title}</h2>
@@ -94,7 +92,7 @@ export default function Hero() {
             <UiIcons.ChevronDown />
           </a>
           <span className="hero-coordinates mono-label">
-            14.1092° N, 122.9553° E — Camarines Norte, PH
+            Camarines Norte, Philippines
           </span>
         </div>
       </div>

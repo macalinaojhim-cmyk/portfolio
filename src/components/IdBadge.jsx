@@ -233,9 +233,7 @@ export default function IdBadge() {
           }
         >
           <div className="id-card-flipper">
-            {/* ═══════════ FRONT FACE ═══════════
-                Hierarchy: Profile photo, full name, degree, location, and availability status.
-            */}
+            {/* ═══════════ FRONT FACE ═══════════ */}
             <div className="id-card-face id-card-front" aria-hidden={isFlipped}>
               <div className="id-face-top">
                 {/* Punched slot for the lanyard clip */}
@@ -248,10 +246,10 @@ export default function IdBadge() {
                 {/* Compact Printed Header */}
                 <header className="id-front-header">
                   <span className="id-issuer">PORTFOLIO IDENTIFICATION</span>
-                  <span className="id-edition-pill">ED. 2026</span>
+                  <span className="id-edition-pill">PORTFOLIO</span>
                 </header>
 
-                {/* Profile Photo (~18% reduced height, preserving natural aspect ratio) */}
+                {/* Profile Photo */}
                 <div className="id-photo-section">
                   <div className="id-photo-window">
                     {showPhoto ? (
@@ -269,7 +267,7 @@ export default function IdBadge() {
                   <div className="id-photo-side-meta" aria-hidden="true">
                     <span>ID · JM</span>
                     <span className="id-side-rule"></span>
-                    <span>2026</span>
+                    <span>VERIFIED</span>
                   </div>
                 </div>
 
@@ -321,9 +319,7 @@ export default function IdBadge() {
               </footer>
             </div>
 
-            {/* ═══════════ BACK FACE ═══════════
-                Hierarchy: Personal introduction, focus areas, and OJT experience.
-            */}
+            {/* ═══════════ BACK FACE ═══════════ */}
             <div className="id-card-face id-card-back" aria-hidden={!isFlipped}>
               <div className="id-face-top">
                 <div className="id-slot-area">
@@ -332,22 +328,22 @@ export default function IdBadge() {
 
                 <div className="id-back-strip">
                   <span>REVERSE // PROFILE NOTES</span>
-                  <span>{profile.initials} · 2026</span>
+                  <span>{profile.initials}</span>
                 </div>
 
-                {/* 1. Personal Introduction */}
+                {/* Personal Introduction */}
                 <div className="id-back-section">
-                  <span className="id-field-caption">01 / INTRODUCTION</span>
+                  <span className="id-field-caption">INTRODUCTION</span>
                   <p className="id-back-intro">
-                    4th-year BS Applied Mathematics student applying quantitative
+                    BS Applied Mathematics student applying quantitative
                     reasoning and structured logic to build practical web and data
                     applications.
                   </p>
                 </div>
 
-                {/* 2. Focus Areas */}
+                {/* Focus Areas */}
                 <div className="id-back-section">
-                  <span className="id-field-caption">02 / FOCUS AREAS</span>
+                  <span className="id-field-caption">FOCUS AREAS</span>
                   <p className="id-back-detail">
                     Software Development, Data Analytics &amp; Operations Research
                     <span className="id-back-sub">
@@ -356,13 +352,13 @@ export default function IdBadge() {
                   </p>
                 </div>
 
-                {/* 3. OJT Experience */}
+                {/* OJT Experience */}
                 <div className="id-back-section id-back-section-last">
-                  <span className="id-field-caption">03 / OJT EXPERIENCE</span>
+                  <span className="id-field-caption">OJT EXPERIENCE</span>
                   <p className="id-back-detail">
                     HeroApps Software Development Services
                     <span className="id-back-sub">
-                      200 Hours · Frontend UI, React, PHP &amp; Git Workflows
+                      Frontend UI, React, PHP &amp; Git Workflows
                     </span>
                   </p>
                 </div>
@@ -378,7 +374,7 @@ export default function IdBadge() {
       </div>
 
       <p className="id-stage-caption">
-        <span>FIG. 01 — IDENTIFICATION BADGE</span>
+        <span>IDENTIFICATION BADGE</span>
         <span>CLICK OR TAP TO FLIP</span>
       </p>
     </div>
