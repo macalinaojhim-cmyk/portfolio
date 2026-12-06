@@ -64,7 +64,6 @@ export const profile = {
     { label: "Degree", value: "BS Applied Mathematics (4th Year)" },
     { label: "Focus Areas", value: "Software Development, Data Analytics, Operations Research" },
     { label: "OJT Experience", value: "200 Hours — HeroApps Software Development Services" },
-    { label: "Base", value: "Mercedes, Camarines Norte, Philippines" },
     { label: "Status", value: "Open to Entry-Level Roles & Internships" },
   ],
 
