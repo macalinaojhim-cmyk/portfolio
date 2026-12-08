@@ -1,16 +1,48 @@
-# React + Vite
+# Jimboy Macalinao — Portfolio
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Personal portfolio designed as a modern bento dashboard: fixed sidebar navigation,
+spacious hero, and a responsive bento-grid of content cards.
 
-Currently, two official plugins are available:
+**Stack:** React 18 + Vite 5 (plain JSX, no extra runtime dependencies)
+**Styling:** Hand-rolled CSS design system in `src/index.css` (light + dark themes)
+**Deployment:** GitHub Pages via `.github/workflows/deploy.yml` (serves the `develop` branch, `base: /portfolio/`)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+## Structure
 
-## React Compiler
+```
+src/
+├── App.jsx                 # App shell: sidebar + main content + global widgets
+├── data/
+│   └── portfolio.js        # All portfolio content (edit here — no hardcoded copy)
+├── lib/storage.js          # Safe localStorage wrapper (theme persistence)
+└── components/
+    ├── Sidebar.jsx         # Fixed desktop sidebar + mobile top bar & drawer
+    ├── Hero.jsx            # Headline, intro, contact CTA, at-a-glance stats
+    ├── ToolsStrip.jsx      # Scrolling "tools I work with" strip
+    ├── Projects.jsx        # Project case-study cards with SVG diagrams
+    ├── About.jsx           # About card
+    ├── Skills.jsx          # Technical skills card (grouped chips)
+    ├── Education.jsx       # Education card
+    ├── Experience.jsx      # Experience card
+    ├── Contact.jsx         # Contact card (email, phone, socials, CTA)
+    ├── BentoCard.jsx       # Shared bento card shell
+    ├── Counter.jsx         # Animated count-up stat numbers
+    ├── Marquee.jsx         # Infinite marquee strip
+    ├── Reveal.jsx          # Scroll-reveal wrapper
+    ├── Icons.jsx           # Brand + UI + navigation icon set
+    └── Footer.jsx          # Page footer
+```
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Editing content
 
-## Expanding the Oxlint configuration
+All text, links, projects, skills, and experience live in `src/data/portfolio.js`.
+Update that file to change the site — components render straight from it.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+## Development
+
+```bash
+npm ci
+npm run dev      # local dev server
+npm run build    # production build (outputs dist/)
+npm run preview  # preview the production build
+```
