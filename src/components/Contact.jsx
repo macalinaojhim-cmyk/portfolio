@@ -41,7 +41,7 @@ export default function Contact() {
       <div className="container">
         <div className="section-header-grid reveal">
           <div className="section-index-col">
-            <span className="section-index">05 / Contact</span>
+            <span className="section-index">Contact</span>
           </div>
           <div className="section-title-col">
             <h2 className="section-heading">
@@ -119,7 +119,7 @@ export default function Contact() {
                 <form id="contactForm" onSubmit={handleSubmit} noValidate>
                   <div className="form-row">
                     <div className={`form-group${invalid.name ? " invalid" : ""}`}>
-                      <label htmlFor="name">01 / Name</label>
+                      <label htmlFor="name">Name</label>
                       <input
                         type="text"
                         id="name"
@@ -132,7 +132,7 @@ export default function Contact() {
                       <span className="error-msg">Please enter your name.</span>
                     </div>
                     <div className={`form-group${invalid.email ? " invalid" : ""}`}>
-                      <label htmlFor="email">02 / Email</label>
+                      <label htmlFor="email">Email</label>
                       <input
                         type="email"
                         id="email"
@@ -147,7 +147,7 @@ export default function Contact() {
                   </div>
 
                   <div className={`form-group${invalid.subject ? " invalid" : ""}`}>
-                    <label htmlFor="subject">03 / Subject</label>
+                    <label htmlFor="subject">Subject</label>
                     <input
                       type="text"
                       id="subject"
@@ -160,7 +160,7 @@ export default function Contact() {
                   </div>
 
                   <div className={`form-group${invalid.message ? " invalid" : ""}`}>
-                    <label htmlFor="message">04 / Message</label>
+                    <label htmlFor="message">Message</label>
                     <textarea
                       id="message"
                       name="message"

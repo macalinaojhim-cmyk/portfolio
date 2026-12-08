@@ -7,7 +7,7 @@ export default function Experience() {
       <div className="container">
         <div className="section-header-grid reveal">
           <div className="section-index-col">
-            <span className="section-index">04 / Experience</span>
+            <span className="section-index">Experience</span>
           </div>
           <div className="section-title-col">
             <h2 className="section-heading">
@@ -25,7 +25,6 @@ export default function Experience() {
               delay={i * 0.08}
             >
               <div className="exp-meta-col">
-                <span className="exp-index">{item.index}</span>
                 <div>
                   <span className="exp-period">{item.period}</span>
                   {item.hours && <span className="exp-hours">{item.hours}</span>}

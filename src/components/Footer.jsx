@@ -20,14 +20,14 @@ export default function Footer() {
           </div>
 
           <nav className="footer-nav" aria-label="Footer navigation">
-            <span className="mono-label">Index</span>
+            <span className="mono-label">Navigation</span>
             <ul className="footer-links">
-              <li><a href="#home">00 / Home</a></li>
-              <li><a href="#about">01 / About</a></li>
-              <li><a href="#skills">02 / Skills</a></li>
-              <li><a href="#projects">03 / Projects</a></li>
-              <li><a href="#experience">04 / Experience</a></li>
-              <li><a href="#contact">05 / Contact</a></li>
+              <li><a href="#home">Home</a></li>
+              <li><a href="#about">About</a></li>
+              <li><a href="#skills">Skills</a></li>
+              <li><a href="#projects">Projects</a></li>
+              <li><a href="#experience">Experience</a></li>
+              <li><a href="#contact">Contact</a></li>
             </ul>
           </nav>
 
