@@ -635,82 +635,6 @@ html[data-theme="dark"] .btn-primary {
   height: 15px;
 }
 
-/* ---------- Tools Strip & Marquee ---------- */
-.tools-strip {
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  gap: 26px;
-  padding: 18px 26px;
-  margin-bottom: var(--gap);
-}
-
-.tools-strip-label {
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  padding-right: 26px;
-  border-right: 1px solid var(--border);
-  flex-shrink: 0;
-}
-
-.tools-strip-label strong {
-  font-family: var(--font-head);
-  font-size: 1.02rem;
-  letter-spacing: -0.02em;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.marquee {
-  overflow: hidden;
-  flex: 1;
-  min-width: 0;
-  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
-}
-
-.marquee-track {
-  display: flex;
-  width: max-content;
-  animation: marquee-scroll 38s linear infinite;
-}
-
-.marquee:hover .marquee-track {
-  animation-play-state: paused;
-}
-
-.marquee-group {
-  display: flex;
-  align-items: center;
-  flex-shrink: 0;
-}
-
-.marquee-chip {
-  display: inline-flex;
-  align-items: center;
-  gap: 18px;
-  padding: 6px 0;
-  font-size: 0.88rem;
-  font-weight: 500;
-  color: var(--text);
-  white-space: nowrap;
-}
-
-.marquee-chip .sep {
-  color: var(--accent);
-  font-size: 0.7rem;
-}
-
-@keyframes marquee-scroll {
-  from {
-    transform: translateX(0);
-  }
-  to {
-    transform: translateX(-50%);
-  }
-}
-
 /* ---------- Bento Grid ---------- */
 .bento {
   display: grid;
@@ -1496,24 +1420,103 @@ html[data-theme="dark"] .back-to-top {
   height: 19px;
 }
 
+/* ---------- Tools Strip & Marquee ---------- */
+.tools-strip {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 26px;
+  padding: 18px 26px;
+  margin-bottom: var(--gap);
+}
+
+.tools-strip-label {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding-right: 26px;
+  border-right: 1px solid var(--border);
+  flex-shrink: 0;
+}
+
+.tools-strip-label strong {
+  font-family: var(--font-head);
+  font-size: 1.02rem;
+  letter-spacing: -0.02em;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.marquee {
+  overflow: hidden;
+  flex: 1;
+  min-width: 0;
+  max-width: 100%;
+  mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 6%, #000 94%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee-scroll 38s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee-group {
+  display: flex;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+  padding: 6px 0;
+  font-size: 0.88rem;
+  font-weight: 500;
+  color: var(--text);
+  white-space: nowrap;
+}
+
+.marquee-chip .sep {
+  color: var(--accent);
+  font-size: 0.7rem;
+}
+
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
 /* ---------- Reveal & Entrance Animations ---------- */
+/* Entrance motion uses the `translate` longhand so it composes with the
+   `transform` hover effects on cards/buttons instead of overriding them. */
 .reveal {
   opacity: 0;
-  transform: translateY(18px);
-  transition: opacity 0.65s ease var(--d, 0s), transform 0.65s ease var(--d, 0s);
+  translate: 0 18px;
+  transition: opacity 0.65s ease var(--d, 0s), translate 0.65s ease var(--d, 0s);
 }
 
 .reveal.reveal-left {
-  transform: translateX(-22px);
+  translate: -22px 0;
 }
 
 .reveal.reveal-right {
-  transform: translateX(22px);
+  translate: 22px 0;
 }
 
 .reveal.visible {
   opacity: 1;
-  transform: translate(0, 0);
+  translate: 0 0;
 }
 
 .anim-in {
@@ -1524,11 +1527,11 @@ html[data-theme="dark"] .back-to-top {
 @keyframes fade-up {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    translate: 0 16px;
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    translate: 0 0;
   }
 }
 
@@ -1797,7 +1800,7 @@ html[data-theme="dark"] .back-to-top {
 
   .reveal {
     opacity: 1;
-    transform: none;
+    translate: none;
   }
 
   .marquee-track {
