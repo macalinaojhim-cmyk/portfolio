@@ -4,10 +4,10 @@ import react from '@vitejs/plugin-react'
 
 export default defineConfig({
   plugins: [react()],
-  // GitHub Pages serves the app under /portfolio/; Vercel serves it at the
-  // domain root. Vercel sets VERCEL=1 during the build, so this is zero-config
-  // on both platforms.
-  base: process.env.VERCEL ? '/' : '/portfolio/',
+  // Hosted at the domain root (Vercel or any other root host). The GitHub
+  // Pages workflow builds inside GitHub Actions and still serves the app
+  // under the /portfolio/ repo sub-path.
+  base: process.env.GITHUB_ACTIONS ? '/portfolio/' : '/',
   server: {
     host: true,
     allowedHosts: true,

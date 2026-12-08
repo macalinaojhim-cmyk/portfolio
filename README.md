@@ -60,10 +60,10 @@ npm run preview  # preview the production build
 
 ## Deploying
 
-**GitHub Pages (current):** push to `develop` — the Actions workflow builds and deploys automatically under `/portfolio/` (the base path and `dist/404.html` SPA fallback are handled by `vite.config.js` + `scripts/postbuild.mjs`).
+**GitHub Pages (current):** push to `develop` — the Actions workflow builds and deploys automatically under `/portfolio/` (builds running inside GitHub Actions use the repo sub-path; `dist/404.html` provides the SPA fallback via `scripts/postbuild.mjs`).
 
-**Vercel:** import the repository — zero configuration needed.
+**Vercel (or any root-domain host):** import the repository — zero configuration needed.
 - Framework preset: **Vite** (auto-detected) · Build command: `npm run build` · Output: `dist`
-- The build auto-detects Vercel (`VERCEL=1`) and switches the base path to `/`, so assets load from the domain root
+- The build uses base `/` outside GitHub Actions, so assets load from the domain root
 - `vercel.json` rewrites all routes to `index.html` so deep links like `/projects` work on refresh and direct URL access
 - Both platforms work side by side from the same codebase
