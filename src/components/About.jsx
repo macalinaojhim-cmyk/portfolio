@@ -1,7 +1,9 @@
 import { profile } from "../data/portfolio.js";
-import { NavIcons } from "./Icons.jsx";
+import { Link } from "../lib/router.jsx";
+import { NavIcons, UiIcons } from "./Icons.jsx";
 import BentoCard from "./BentoCard.jsx";
 
+/** Home teaser card → full story on /about. */
 export default function About() {
   return (
     <BentoCard
@@ -9,10 +11,9 @@ export default function About() {
       icon={NavIcons.About}
       title="About"
       desc="Who I am and how I work."
-      className="span-4"
+      className="card-teaser span-5"
     >
-      <p className="about-lead">{profile.aboutLead}</p>
-      <p className="about-text">{profile.about[0]}</p>
+      <p className="teaser-text">{profile.heroDesc}</p>
 
       <div className="chip-row">
         {profile.badges.map((b) => (
@@ -21,6 +22,11 @@ export default function About() {
           </span>
         ))}
       </div>
+
+      <Link to="/about" className="btn btn-primary btn-sm card-link">
+        <span>More About Me</span>
+        <UiIcons.ArrowRight />
+      </Link>
     </BentoCard>
   );
 }

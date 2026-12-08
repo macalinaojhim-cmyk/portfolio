@@ -1,7 +1,9 @@
 import { experience } from "../data/portfolio.js";
-import { NavIcons } from "./Icons.jsx";
+import { Link } from "../lib/router.jsx";
+import { NavIcons, UiIcons } from "./Icons.jsx";
 import BentoCard from "./BentoCard.jsx";
 
+/** Home teaser card → full experience details on /about#experience. */
 export default function Experience() {
   return (
     <BentoCard
@@ -9,22 +11,24 @@ export default function Experience() {
       icon={NavIcons.Experience}
       title="Experience"
       desc="Where I apply my skills in practice."
-      className="span-7"
+      className="card-teaser span-4"
     >
-      <div className="experience-list">
+      <div className="teaser-list">
         {experience.map((item) => (
-          <article className="experience-item" key={item.role}>
-            <div className="experience-meta">
-              <span className="chip chip-accent">{item.period}</span>
-              {item.hours && <span className="experience-hours">{item.hours}</span>}
-              {item.current && <span className="chip chip-current">Current</span>}
+          <div className="teaser-row" key={item.role}>
+            <div>
+              <p className="teaser-row-title">{item.role}</p>
+              <p className="teaser-row-sub">{item.company}</p>
             </div>
-            <h3 className="experience-role">{item.role}</h3>
-            <p className="experience-company">{item.company}</p>
-            <p className="experience-desc">{item.desc}</p>
-          </article>
+            <span className="teaser-row-num">{item.index}</span>
+          </div>
         ))}
       </div>
+
+      <Link to="/about" hash="#experience" className="btn btn-primary btn-sm card-link">
+        <span>View Experience</span>
+        <UiIcons.ArrowRight />
+      </Link>
     </BentoCard>
   );
 }

@@ -2,6 +2,7 @@ import { contact, profile } from "../data/portfolio.js";
 import { BrandIcon, NavIcons, UiIcons } from "./Icons.jsx";
 import BentoCard from "./BentoCard.jsx";
 
+/** Home contact strip: compact channels + socials + call-to-action. */
 export default function Contact() {
   return (
     <BentoCard
@@ -9,56 +10,46 @@ export default function Contact() {
       icon={NavIcons.Contact}
       title="Contact"
       desc="Let's build something useful together."
-      className="span-5"
+      className="span-12"
     >
-      <dl className="contact-list">
-        <div className="contact-row">
-          <dt>
+      <div className="contact-strip">
+        <div className="contact-chips">
+          <span className="contact-chip">
             <UiIcons.Mail />
-            <span>Email</span>
-          </dt>
-          <dd>
             <a href={`mailto:${contact.email}`}>{contact.email}</a>
-          </dd>
-        </div>
-        <div className="contact-row">
-          <dt>
+          </span>
+          <span className="contact-chip">
             <UiIcons.Phone />
-            <span>Phone</span>
-          </dt>
-          <dd>
             <a href={`tel:${contact.phone.replace(/\s/g, "")}`}>{contact.phone}</a>
-          </dd>
-        </div>
-        <div className="contact-row">
-          <dt>
+          </span>
+          <span className="contact-chip">
             <UiIcons.Pin />
-            <span>Location</span>
-          </dt>
-          <dd>{contact.location}</dd>
+            <span>{contact.location}</span>
+          </span>
         </div>
-      </dl>
 
-      <div className="sidebar-socials contact-socials">
-        {profile.socials.map((s) => (
-          <a
-            key={s.name}
-            href={s.href}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="social-btn"
-            aria-label={s.label}
-            title={s.label}
-          >
-            <BrandIcon name={s.name} />
+        <div className="contact-strip-actions">
+          <div className="sidebar-socials">
+            {profile.socials.map((s) => (
+              <a
+                key={s.name}
+                href={s.href}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="social-btn"
+                aria-label={s.label}
+                title={s.label}
+              >
+                <BrandIcon name={s.name} />
+              </a>
+            ))}
+          </div>
+          <a href={`mailto:${contact.email}`} className="btn btn-primary btn-sm">
+            <span>Get in Touch</span>
+            <UiIcons.Send />
           </a>
-        ))}
+        </div>
       </div>
-
-      <a href={`mailto:${contact.email}`} className="btn btn-primary contact-cta">
-        <span>Get in Touch</span>
-        <UiIcons.Send />
-      </a>
     </BentoCard>
   );
 }

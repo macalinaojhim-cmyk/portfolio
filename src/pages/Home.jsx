@@ -7,6 +7,10 @@ import Education from "../components/Education.jsx";
 import Experience from "../components/Experience.jsx";
 import Contact from "../components/Contact.jsx";
 
+/**
+ * Home dashboard: hero + tools strip + compact teaser cards,
+ * each linking to its dedicated page for the full content.
+ */
 export default function Home() {
   return (
     <>
@@ -14,7 +18,7 @@ export default function Home() {
       <ToolsStrip />
 
       <div className="bento">
-        <Projects variant="featured" />
+        <Projects />
         <About />
         <Skills />
         <Education />

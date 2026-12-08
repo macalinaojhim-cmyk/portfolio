@@ -4,11 +4,25 @@ import { RouterProvider, useRouter } from "./lib/router.jsx";
 import Sidebar from "./components/Sidebar.jsx";
 import Home from "./pages/Home.jsx";
 import ProjectsPage from "./pages/ProjectsPage.jsx";
+import SkillsPage from "./pages/SkillsPage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import EducationPage from "./pages/EducationPage.jsx";
 import Footer from "./components/Footer.jsx";
+
+const PAGES = {
+  "/": Home,
+  "/projects": ProjectsPage,
+  "/skills": SkillsPage,
+  "/about": AboutPage,
+  "/education": EducationPage,
+};
 
 const PAGE_TITLES = {
   "/": "Jimboy Macalinao — Applied Mathematics & Software Development",
   "/projects": "Projects — Jimboy Macalinao",
+  "/skills": "Skills — Jimboy Macalinao",
+  "/about": "About — Jimboy Macalinao",
+  "/education": "Education — Jimboy Macalinao",
 };
 
 function Shell() {
@@ -54,6 +68,8 @@ function Shell() {
     document.title = PAGE_TITLES[route] || PAGE_TITLES["/"];
   }, [route]);
 
+  const Page = PAGES[route] || Home;
+
   return (
     <div className="app-shell">
       <div className="scroll-progress" style={{ width: progress + "%" }} aria-hidden="true" />
@@ -64,7 +80,7 @@ function Shell() {
       />
 
       <main id="main" className="main">
-        {route === "/projects" ? <ProjectsPage /> : <Home />}
+        <Page />
         <Footer />
       </main>
 

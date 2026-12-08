@@ -919,6 +919,238 @@ html[data-theme="dark"] .btn-primary {
   line-height: 1.4;
 }
 
+/* ---------- Teaser Cards (Home dashboard) ---------- */
+.card-teaser {
+  position: relative;
+}
+
+.card-teaser:hover .card-title {
+  color: var(--accent-ink);
+}
+
+.teaser-text {
+  font-size: 0.92rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.card-link {
+  align-self: flex-start;
+  margin-top: auto;
+  position: relative;
+  z-index: 1;
+}
+
+.card-link::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 1;
+  border-radius: var(--radius-card);
+}
+
+.card-link svg {
+  transition: transform 0.2s ease;
+}
+
+.card-teaser:hover .card-link svg {
+  transform: translateX(3px);
+}
+
+/* Project preview thumbnails */
+.teaser-thumbs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.teaser-thumb {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  background: var(--surface-2);
+}
+
+.teaser-thumb figcaption {
+  padding: 8px 10px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: var(--text);
+  border-top: 1px solid var(--border);
+  line-height: 1.4;
+}
+
+/* Numbered teaser list (Experience) */
+.teaser-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.teaser-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--border);
+}
+
+.teaser-row:first-child {
+  padding-top: 0;
+}
+
+.teaser-row:last-child {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.teaser-row-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text);
+  line-height: 1.45;
+}
+
+.teaser-row-sub {
+  font-size: 0.73rem;
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.teaser-row-num {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+/* ---------- Contact Strip (Home) ---------- */
+.contact-strip {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.contact-chips {
+  display: flex;
+  align-items: center;
+  gap: 10px 20px;
+  flex-wrap: wrap;
+}
+
+.contact-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.83rem;
+  color: var(--muted);
+}
+
+.contact-chip svg {
+  width: 15px;
+  height: 15px;
+  color: var(--accent);
+  flex-shrink: 0;
+}
+
+.contact-chip a {
+  color: var(--text);
+  font-weight: 500;
+  transition: color 0.2s ease;
+}
+
+.contact-chip a:hover {
+  color: var(--accent);
+}
+
+.contact-strip-actions {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+/* ---------- Detail Page Content ---------- */
+.skill-full-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.skill-full-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 12px 14px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.skill-full-item strong {
+  font-size: 0.88rem;
+  color: var(--text);
+}
+
+.skill-full-item span {
+  font-size: 0.8rem;
+  color: var(--muted);
+  line-height: 1.55;
+}
+
+.pillars-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.pillar-cell {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 16px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.pillar-index {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent);
+}
+
+.pillar-title {
+  font-size: 0.95rem;
+  letter-spacing: -0.015em;
+}
+
+.pillar-detail {
+  font-size: 0.83rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.footnote {
+  font-size: 0.82rem;
+  line-height: 1.7;
+  color: var(--muted);
+  padding-top: 4px;
+  border-top: 1px solid var(--border);
+}
+
+.footnote-mark {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: var(--accent-ink);
+}
+
 /* ---------- Page Header (Projects page) ---------- */
 .page-hero {
   display: flex;
@@ -934,30 +1166,6 @@ html[data-theme="dark"] .btn-primary {
   line-height: 1.05;
   letter-spacing: -0.035em;
   max-width: 20ch;
-}
-
-/* ---------- Projects CTA (Home dashboard → full gallery) ---------- */
-.projects-cta {
-  flex-direction: row;
-  align-items: center;
-  justify-content: space-between;
-  gap: 18px;
-  padding: 22px 26px;
-}
-
-.projects-cta-text h3 {
-  font-size: 1.08rem;
-  letter-spacing: -0.02em;
-}
-
-.projects-cta-text p {
-  font-size: 0.85rem;
-  color: var(--muted);
-  margin-top: 3px;
-}
-
-.projects-cta .btn {
-  flex-shrink: 0;
 }
 
 /* ---------- Case Study Details (Projects page) ---------- */
@@ -1343,12 +1551,12 @@ html[data-theme="dark"] .back-to-top {
   }
 
   .span-4,
+  .span-5,
   .span-6,
   .span-7 {
     grid-column: span 1;
   }
 
-  .span-5,
   .project-card {
     grid-column: span 2;
   }
@@ -1522,10 +1730,22 @@ html[data-theme="dark"] .back-to-top {
     max-width: none;
   }
 
-  .projects-cta {
+  .contact-strip {
     flex-direction: column;
     align-items: flex-start;
-    padding: 20px;
+  }
+
+  .pillars-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .teaser-thumbs {
+    gap: 10px;
+  }
+
+  .teaser-thumb figcaption {
+    font-size: 0.72rem;
+    padding: 7px 8px;
   }
 
   .footer {

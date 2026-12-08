@@ -7,14 +7,22 @@ import profilePhoto from "../assets/profile.jpg";
 export const NAV_LINKS = [
   { id: "home", to: "/", hash: "", label: "Home", icon: NavIcons.Home },
   { id: "projects", to: "/projects", hash: "", label: "Projects", icon: NavIcons.Projects },
-  { id: "skills", to: "/", hash: "#skills", label: "Skills", icon: NavIcons.Skills },
-  { id: "about", to: "/", hash: "#about", label: "About", icon: NavIcons.About },
-  { id: "education", to: "/", hash: "#education", label: "Education", icon: NavIcons.Education },
+  { id: "skills", to: "/skills", hash: "", label: "Skills", icon: NavIcons.Skills },
+  { id: "about", to: "/about", hash: "", label: "About", icon: NavIcons.About },
+  { id: "education", to: "/education", hash: "", label: "Education", icon: NavIcons.Education },
   { id: "contact", to: "/", hash: "#contact", label: "Contact", icon: NavIcons.Contact },
 ];
 
+/* Route → active nav item (pages outside the Home scroll-spy). */
+const ROUTE_NAV = {
+  "/projects": "projects",
+  "/skills": "skills",
+  "/about": "about",
+  "/education": "education",
+};
+
 /* Home-page sections tracked by the scroll-spy (nav id → section element id). */
-const SPY_SECTIONS = ["home", "skills", "about", "education", "contact"];
+const SPY_SECTIONS = ["home", "projects", "skills", "about", "education", "contact"];
 
 function SidebarContent({ activeId, onNavigate, theme, onToggleTheme }) {
   const year = new Date().getFullYear();
@@ -107,8 +115,8 @@ export default function Sidebar({ theme, onToggleTheme }) {
   const [open, setOpen] = useState(false);
   const [spyId, setSpyId] = useState("home");
 
-  /* Active item: route-based on /projects, scroll-spy based on the Home page. */
-  const activeId = route === "/" ? spyId : route === "/projects" ? "projects" : "home";
+  /* Active item: route-based on the dedicated pages, scroll-spy on the Home page. */
+  const activeId = route === "/" ? spyId : ROUTE_NAV[route] || "home";
 
   useEffect(() => {
     if (route !== "/") return;

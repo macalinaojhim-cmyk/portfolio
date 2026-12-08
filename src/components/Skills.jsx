@@ -1,7 +1,9 @@
-import { skillCategories } from "../data/portfolio.js";
-import { NavIcons } from "./Icons.jsx";
+import { skills } from "../data/portfolio.js";
+import { Link } from "../lib/router.jsx";
+import { NavIcons, UiIcons } from "./Icons.jsx";
 import BentoCard from "./BentoCard.jsx";
 
+/** Home teaser card → full skill breakdown on /skills. */
 export default function Skills() {
   return (
     <BentoCard
@@ -9,22 +11,20 @@ export default function Skills() {
       icon={NavIcons.Skills}
       title="Skills"
       desc="Languages and tools I build with."
-      className="span-4"
+      className="card-teaser span-4"
     >
-      <div className="skills-groups">
-        {skillCategories.map((group) => (
-          <div className="skill-group" key={group.category}>
-            <h3 className="skill-group-title">{group.category}</h3>
-            <div className="chip-row">
-              {group.items.map((item) => (
-                <span className="chip" key={item.name}>
-                  {item.name}
-                </span>
-              ))}
-            </div>
-          </div>
+      <div className="chip-row">
+        {skills.map((s) => (
+          <span className="chip" key={s.name}>
+            {s.name}
+          </span>
         ))}
       </div>
+
+      <Link to="/skills" className="btn btn-primary btn-sm card-link">
+        <span>View All Skills</span>
+        <UiIcons.ArrowRight />
+      </Link>
     </BentoCard>
   );
 }
