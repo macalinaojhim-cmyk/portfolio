@@ -1,13 +1,13 @@
 import { useEffect, useState } from "react";
-import { testimonials } from "./data/portfolio.js";
 import { store } from "./lib/storage.js";
-import Navbar from "./components/Navbar.jsx";
+import Sidebar from "./components/Sidebar.jsx";
 import Hero from "./components/Hero.jsx";
+import ToolsStrip from "./components/ToolsStrip.jsx";
+import Projects from "./components/Projects.jsx";
 import About from "./components/About.jsx";
 import Skills from "./components/Skills.jsx";
-import Projects from "./components/Projects.jsx";
+import Education from "./components/Education.jsx";
 import Experience from "./components/Experience.jsx";
-import Testimonials from "./components/Testimonials.jsx";
 import Contact from "./components/Contact.jsx";
 import Footer from "./components/Footer.jsx";
 
@@ -38,25 +38,29 @@ export default function App() {
   }, []);
 
   return (
-    <>
+    <div className="app-shell">
       <div className="scroll-progress" style={{ width: progress + "%" }} aria-hidden="true" />
 
-      <Navbar
+      <Sidebar
         theme={theme}
         onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
       />
 
-      <main id="main">
+      <main id="main" className="main">
         <Hero />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        {testimonials.length > 0 && <Testimonials />}
-        <Contact />
-      </main>
+        <ToolsStrip />
 
-      <Footer />
+        <div className="bento">
+          <Projects />
+          <About />
+          <Skills />
+          <Education />
+          <Experience />
+          <Contact />
+        </div>
+
+        <Footer />
+      </main>
 
       <button
         className={`back-to-top${showTop ? " show" : ""}`}
@@ -75,6 +79,6 @@ export default function App() {
           <path d="M12 19V5m-7 7 7-7 7 7" />
         </svg>
       </button>
-    </>
+    </div>
   );
 }

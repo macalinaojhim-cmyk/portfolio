@@ -2,9 +2,11 @@ export default function Marquee({ items }) {
   const renderGroup = (key) => (
     <div className="marquee-group" key={key}>
       {items.map((item, i) => (
-        <span key={item + i}>
+        <span className="marquee-chip" key={item + i}>
           {item}
-          <span className="sep"> ✦ </span>
+          <span className="sep" aria-hidden="true">
+            ✦
+          </span>
         </span>
       ))}
     </div>

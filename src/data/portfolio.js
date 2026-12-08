@@ -9,10 +9,17 @@ export const profile = {
 
   headline: "I turn problems into practical solutions.",
 
+  heroHeadline: "Building solutions through mathematics and technology.",
+
   heroDesc:
     "An Applied Mathematics student exploring the intersection of software development, data, and analytical thinking.",
 
+  heroLead:
+    "I am a 4th-year BS Applied Mathematics student who builds practical web applications and analytical tools with Python, JavaScript, React, PHP, and MySQL.",
+
   tagline: "BS Applied Mathematics · Software Development",
+
+  title: "Applied Mathematics Student / Aspiring Developer",
 
   location: "Camarines Norte, Philippines",
   fullLocation: "Mercedes, Camarines Norte, Philippines",
@@ -263,6 +270,16 @@ export const projects = [
     live: "https://cvgdy7laubetp4f2mprlbc.streamlit.app/",
   },
 ];
+
+// EDUCATION
+export const education = {
+  degree: "BS Applied Mathematics",
+  school: "University of Camarines Norte",
+  status: "4th Year — Currently Enrolled",
+  focus: ["Software Development", "Data Analytics", "Operations Research"],
+  summary:
+    "My academic training in Applied Mathematics — quantitative reasoning, structured logic, and formal modeling — grounds the way I approach software: understand the system first, then build the solution.",
+};
 
 // EXPERIENCE
 export const experience = [

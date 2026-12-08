@@ -1,72 +1,30 @@
-import { skillCategories, tools, toolsNote } from "../data/portfolio.js";
-import Reveal from "./Reveal.jsx";
+import { skillCategories } from "../data/portfolio.js";
+import { NavIcons } from "./Icons.jsx";
+import BentoCard from "./BentoCard.jsx";
 
 export default function Skills() {
   return (
-    <section id="skills" className="section section-alt">
-      <div className="container">
-        <div className="section-header-grid reveal">
-          <div className="section-index-col">
-            <span className="section-index">Technical Skills</span>
-          </div>
-          <div className="section-title-col">
-            <h2 className="section-heading">
-              Languages, mathematical tooling, and web technologies.
-            </h2>
-            <p className="section-subcopy">
-              Organized by domain — reflecting the tools I have used across academic
-              coursework, self-directed projects, and my internship.
-            </p>
-          </div>
-        </div>
-
-        {/* Categorized Swiss Specification Grid */}
-        <div className="skills-matrix">
-          {skillCategories.map((group, idx) => (
-            <Reveal
-              as="article"
-              className="skill-domain-block"
-              key={group.category}
-              delay={idx * 0.06}
-            >
-              <div className="domain-header">
-                <div>
-                  <h3 className="domain-title">{group.category}</h3>
-                  <p className="domain-summary">{group.summary}</p>
-                </div>
-              </div>
-
-              <ul className="domain-list">
-                {group.items.map((item) => (
-                  <li className="domain-item" key={item.name}>
-                    <span className="tech-name">{item.name}</span>
-                    <span className="tech-context">{item.context}</span>
-                  </li>
-                ))}
-              </ul>
-            </Reveal>
-          ))}
-        </div>
-
-        {/* Complete Technology Index Bar + Editorial Footnote */}
-        <Reveal className="skills-footer-ledger">
-          <div className="ledger-col-label">
-            <span className="mono-label">Complete Toolset Index</span>
-          </div>
-          <div className="ledger-col-content">
-            <div className="tool-tags-row">
-              {tools.map((t) => (
-                <span className="mono-tag" key={t}>
-                  {t}
+    <BentoCard
+      id="skills"
+      icon={NavIcons.Skills}
+      title="Skills"
+      desc="Languages and tools I build with."
+      className="span-4"
+    >
+      <div className="skills-groups">
+        {skillCategories.map((group) => (
+          <div className="skill-group" key={group.category}>
+            <h3 className="skill-group-title">{group.category}</h3>
+            <div className="chip-row">
+              {group.items.map((item) => (
+                <span className="chip" key={item.name}>
+                  {item.name}
                 </span>
               ))}
             </div>
-            <p className="skills-footnote">
-              <span className="footnote-mark">NOTE —</span> {toolsNote}
-            </p>
           </div>
-        </Reveal>
+        ))}
       </div>
-    </section>
+    </BentoCard>
   );
 }

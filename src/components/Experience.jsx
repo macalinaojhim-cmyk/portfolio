@@ -1,47 +1,30 @@
 import { experience } from "../data/portfolio.js";
-import Reveal from "./Reveal.jsx";
+import { NavIcons } from "./Icons.jsx";
+import BentoCard from "./BentoCard.jsx";
 
 export default function Experience() {
   return (
-    <section id="experience" className="section section-alt">
-      <div className="container">
-        <div className="section-header-grid reveal">
-          <div className="section-index-col">
-            <span className="section-index">Experience</span>
-          </div>
-          <div className="section-title-col">
-            <h2 className="section-heading">
-              Practical training and continuous development.
-            </h2>
-          </div>
-        </div>
-
-        <div className="experience-ledger">
-          {experience.map((item, i) => (
-            <Reveal
-              as="article"
-              className="experience-row"
-              key={item.role}
-              delay={i * 0.08}
-            >
-              <div className="exp-meta-col">
-                <div>
-                  <span className="exp-period">{item.period}</span>
-                  {item.hours && <span className="exp-hours">{item.hours}</span>}
-                </div>
-              </div>
-
-              <div className="exp-content-col">
-                <div className="exp-title-group">
-                  <h3 className="exp-role">{item.role}</h3>
-                  <p className="exp-company">{item.company}</p>
-                </div>
-                <p className="exp-desc">{item.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+    <BentoCard
+      id="experience"
+      icon={NavIcons.Experience}
+      title="Experience"
+      desc="Where I apply my skills in practice."
+      className="span-7"
+    >
+      <div className="experience-list">
+        {experience.map((item) => (
+          <article className="experience-item" key={item.role}>
+            <div className="experience-meta">
+              <span className="chip chip-accent">{item.period}</span>
+              {item.hours && <span className="experience-hours">{item.hours}</span>}
+              {item.current && <span className="chip chip-current">Current</span>}
+            </div>
+            <h3 className="experience-role">{item.role}</h3>
+            <p className="experience-company">{item.company}</p>
+            <p className="experience-desc">{item.desc}</p>
+          </article>
+        ))}
       </div>
-    </section>
+    </BentoCard>
   );
 }

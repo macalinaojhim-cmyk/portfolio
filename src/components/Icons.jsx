@@ -84,3 +84,67 @@ export const UiIcons = {
     </svg>
   ),
 };
+
+/* Navigation + card icons */
+export const NavIcons = {
+  Home: () => (
+    <svg {...stroke} aria-hidden="true">
+      <path d="m3 10 9-7 9 7v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z" />
+      <path d="M9 21v-8h6v8" />
+    </svg>
+  ),
+  Projects: () => (
+    <svg {...stroke} aria-hidden="true">
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+      <path d="M3 12h18" />
+    </svg>
+  ),
+  Skills: () => (
+    <svg {...stroke} aria-hidden="true">
+      <path d="m16 18 6-6-6-6" />
+      <path d="m8 6-6 6 6 6" />
+    </svg>
+  ),
+  About: () => (
+    <svg {...stroke} aria-hidden="true">
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </svg>
+  ),
+  Education: () => (
+    <svg {...stroke} aria-hidden="true">
+      <path d="m2 8 10-5 10 5-10 5Z" />
+      <path d="M6 10.5V16c0 1.5 2.7 3 6 3s6-1.5 6-3v-5.5" />
+      <path d="M22 8v6" />
+    </svg>
+  ),
+  Experience: () => (
+    <svg {...stroke} aria-hidden="true">
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2" />
+    </svg>
+  ),
+  Contact: () => (
+    <svg {...stroke} aria-hidden="true">
+      <rect x="2" y="4" width="20" height="16" rx="3" />
+      <path d="m3 7 9 6 9-6" />
+    </svg>
+  ),
+  Sparkles: () => (
+    <svg {...stroke} aria-hidden="true">
+      <path d="M12 3v3m0 12v3M3 12h3m12 0h3M6.3 6.3l2.1 2.1m7.2 7.2 2.1 2.1m0-11.4-2.1 2.1M8.4 15.6l-2.1 2.1" />
+    </svg>
+  ),
+  Sun: () => (
+    <svg {...stroke} strokeWidth={1.8} aria-hidden="true">
+      <circle cx="12" cy="12" r="4" />
+      <path d="M12 2v2m0 16v2M4.9 4.9l1.4 1.4m11.4 11.4 1.4 1.4M2 12h2m16 0h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" />
+    </svg>
+  ),
+  Moon: () => (
+    <svg {...stroke} strokeWidth={1.8} aria-hidden="true">
+      <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z" />
+    </svg>
+  ),
+};
