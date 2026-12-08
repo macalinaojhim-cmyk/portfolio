@@ -1,4 +1,5 @@
 import { profile } from "../data/portfolio.js";
+import { Link } from "../lib/router.jsx";
 import { UiIcons } from "./Icons.jsx";
 import Counter from "./Counter.jsx";
 
@@ -24,9 +25,9 @@ export default function Hero() {
               <span>Contact Me</span>
               <UiIcons.ArrowRight />
             </a>
-            <a href="#projects" className="btn btn-ghost">
+            <Link to="/projects" className="btn btn-ghost">
               <span>View Projects</span>
-            </a>
+            </Link>
           </div>
 
           <p className="availability anim-in" style={{ "--d": ".28s" }}>

@@ -5,21 +5,27 @@ spacious hero, and a responsive bento-grid of content cards.
 
 **Stack:** React 18 + Vite 5 (plain JSX, no extra runtime dependencies)
 **Styling:** Hand-rolled CSS design system in `src/index.css` (light + dark themes)
-**Deployment:** GitHub Pages via `.github/workflows/deploy.yml` (serves the `develop` branch, `base: /portfolio/`)
+**Routing:** Lightweight history-based router (`src/lib/router.jsx`) — pages: `/` (Home dashboard) and `/projects` (full project gallery)
+**Deployment:** GitHub Pages via `.github/workflows/deploy.yml` (serves the `develop` branch, `base: /portfolio/`; `scripts/postbuild.mjs` copies `index.html` → `404.html` so deep links and refreshes work)
 
 ## Structure
 
 ```
 src/
-├── App.jsx                 # App shell: sidebar + main content + global widgets
+├── App.jsx                 # App shell: router, sidebar, page switch, global widgets
+├── pages/
+│   ├── Home.jsx            # Dashboard overview (hero, tools strip, bento grid)
+│   └── ProjectsPage.jsx    # Complete project gallery
 ├── data/
 │   └── portfolio.js        # All portfolio content (edit here — no hardcoded copy)
-├── lib/storage.js          # Safe localStorage wrapper (theme persistence)
+├── lib/
+│   ├── router.jsx          # Minimal history router (BASE_URL-aware) + Link
+│   └── storage.js          # Safe localStorage wrapper (theme persistence)
 └── components/
     ├── Sidebar.jsx         # Fixed desktop sidebar + mobile top bar & drawer
     ├── Hero.jsx            # Headline, intro, contact CTA, at-a-glance stats
     ├── ToolsStrip.jsx      # Scrolling "tools I work with" strip
-    ├── Projects.jsx        # Project case-study cards with SVG diagrams
+    ├── Projects.jsx        # Project cards (featured overview / full case studies)
     ├── About.jsx           # About card
     ├── Skills.jsx          # Technical skills card (grouped chips)
     ├── Education.jsx       # Education card

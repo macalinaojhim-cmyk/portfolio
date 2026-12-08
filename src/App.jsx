@@ -1,17 +1,19 @@
 import { useEffect, useState } from "react";
 import { store } from "./lib/storage.js";
+import { RouterProvider, useRouter } from "./lib/router.jsx";
 import Sidebar from "./components/Sidebar.jsx";
-import Hero from "./components/Hero.jsx";
-import ToolsStrip from "./components/ToolsStrip.jsx";
-import Projects from "./components/Projects.jsx";
-import About from "./components/About.jsx";
-import Skills from "./components/Skills.jsx";
-import Education from "./components/Education.jsx";
-import Experience from "./components/Experience.jsx";
-import Contact from "./components/Contact.jsx";
+import Home from "./pages/Home.jsx";
+import ProjectsPage from "./pages/ProjectsPage.jsx";
 import Footer from "./components/Footer.jsx";
 
-export default function App() {
+const PAGE_TITLES = {
+  "/": "Jimboy Macalinao — Applied Mathematics & Software Development",
+  "/projects": "Projects — Jimboy Macalinao",
+};
+
+function Shell() {
+  const { route, hash, tick } = useRouter();
+
   const [theme, setTheme] = useState(() => {
     const saved = store.get("portfolio-editorial-theme");
     if (saved) return saved;
@@ -37,6 +39,21 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* Route changes: scroll to the hash target (or to the top) and update the title. */
+  useEffect(() => {
+    const id = hash.replace(/^#/, "");
+    const el = id ? document.getElementById(id) : null;
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [route, hash, tick]);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[route] || PAGE_TITLES["/"];
+  }, [route]);
+
   return (
     <div className="app-shell">
       <div className="scroll-progress" style={{ width: progress + "%" }} aria-hidden="true" />
@@ -47,18 +64,7 @@ export default function App() {
       />
 
       <main id="main" className="main">
-        <Hero />
-        <ToolsStrip />
-
-        <div className="bento">
-          <Projects />
-          <About />
-          <Skills />
-          <Education />
-          <Experience />
-          <Contact />
-        </div>
-
+        {route === "/projects" ? <ProjectsPage /> : <Home />}
         <Footer />
       </main>
 
@@ -80,5 +86,13 @@ export default function App() {
         </svg>
       </button>
     </div>
+  );
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <Shell />
+    </RouterProvider>
   );
 }

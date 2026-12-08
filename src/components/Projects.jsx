@@ -1,4 +1,5 @@
 import { projects } from "../data/portfolio.js";
+import { Link } from "../lib/router.jsx";
 import { UiIcons } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
 
@@ -189,9 +190,13 @@ function CaseStudyVisual({ type, title }) {
   );
 }
 
-function ProjectCard({ project }) {
+function ProjectCard({ project, detailed = false }) {
   return (
-    <Reveal as="article" id={project.id} className="card project-card span-6">
+    <Reveal
+      as="article"
+      id={project.id}
+      className={`card project-card ${detailed ? "span-12 project-card-full" : "span-6"}`}
+    >
       <header className="card-head">
         <span className="card-icon" aria-hidden="true">
           <UiIcons.Code />
@@ -211,6 +216,27 @@ function ProjectCard({ project }) {
         <h3 className="project-title">{project.title}</h3>
         <p className="project-subtitle">{project.subtitle}</p>
         <p className="project-desc">{project.description}</p>
+
+        {detailed && (
+          <div className="case-details">
+            <div className="case-detail-col">
+              <h4 className="case-col-label">The Problem</h4>
+              <p className="case-col-body">{project.problem}</p>
+            </div>
+            <div className="case-detail-col">
+              <h4 className="case-col-label">Approach &amp; Solution</h4>
+              <p className="case-col-body">{project.solution}</p>
+            </div>
+            <div className="case-detail-col">
+              <h4 className="case-col-label">My Contributions</h4>
+              <ul className="case-contributions-list">
+                {project.contributions.map((c, i) => (
+                  <li key={i}>{c}</li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        )}
 
         <div className="chip-row">
           {project.tags.map((t) => (
@@ -249,12 +275,35 @@ function ProjectCard({ project }) {
   );
 }
 
-export default function Projects() {
+function ProjectsCTA() {
+  return (
+    <Reveal className="card projects-cta span-12">
+      <div className="projects-cta-text">
+        <h3>Want the complete picture?</h3>
+        <p>Full case studies with problem breakdowns, approaches, and contributions.</p>
+      </div>
+      <Link to="/projects" className="btn btn-primary">
+        <span>View All Projects</span>
+        <UiIcons.ArrowRight />
+      </Link>
+    </Reveal>
+  );
+}
+
+/**
+ * variant="featured" — Home dashboard: selected projects + link to the full gallery.
+ * variant="full"     — Projects page: complete gallery with full case-study detail.
+ */
+export default function Projects({ variant = "featured" }) {
+  const detailed = variant === "full";
+  const list = detailed ? projects : projects.filter((p) => p.featured);
+
   return (
     <>
-      {projects.map((project) => (
-        <ProjectCard key={project.id} project={project} />
+      {list.map((project) => (
+        <ProjectCard key={project.id} project={project} detailed={detailed} />
       ))}
+      {!detailed && <ProjectsCTA />}
     </>
   );
 }

@@ -919,6 +919,99 @@ html[data-theme="dark"] .btn-primary {
   line-height: 1.4;
 }
 
+/* ---------- Page Header (Projects page) ---------- */
+.page-hero {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  padding: 12px 8px 30px 2px;
+  max-width: var(--content-max);
+  margin: 0 auto;
+}
+
+.page-title {
+  font-size: clamp(2.05rem, 3.9vw, 3.15rem);
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+  max-width: 20ch;
+}
+
+/* ---------- Projects CTA (Home dashboard → full gallery) ---------- */
+.projects-cta {
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  padding: 22px 26px;
+}
+
+.projects-cta-text h3 {
+  font-size: 1.08rem;
+  letter-spacing: -0.02em;
+}
+
+.projects-cta-text p {
+  font-size: 0.85rem;
+  color: var(--muted);
+  margin-top: 3px;
+}
+
+.projects-cta .btn {
+  flex-shrink: 0;
+}
+
+/* ---------- Case Study Details (Projects page) ---------- */
+.case-details {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 18px;
+  padding: 18px;
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+}
+
+.case-col-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.11em;
+  color: var(--accent-ink);
+  margin-bottom: 8px;
+}
+
+.case-col-body {
+  font-size: 0.87rem;
+  line-height: 1.7;
+  color: var(--muted);
+}
+
+.case-contributions-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.case-contributions-list li {
+  position: relative;
+  padding-left: 16px;
+  font-size: 0.87rem;
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+.case-contributions-list li::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0.62em;
+  width: 6px;
+  height: 6px;
+  border-radius: 2px;
+  background: var(--accent);
+}
+
 /* ---------- Project Cards ---------- */
 .project-visual {
   border: 1px solid var(--border);
@@ -1263,6 +1356,12 @@ html[data-theme="dark"] .back-to-top {
   .span-12 {
     grid-column: span 2;
   }
+
+  .case-details {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    padding: 15px;
+  }
 }
 
 /* ---------- Responsive: Sidebar becomes mobile top bar ---------- */
@@ -1411,6 +1510,22 @@ html[data-theme="dark"] .back-to-top {
 
   .experience-item {
     padding: 15px;
+  }
+
+  .page-hero {
+    gap: 14px;
+    padding: 6px 2px 22px;
+  }
+
+  .page-title {
+    font-size: clamp(1.85rem, 7.6vw, 2.5rem);
+    max-width: none;
+  }
+
+  .projects-cta {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
   }
 
   .footer {
