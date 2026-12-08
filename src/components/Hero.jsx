@@ -21,10 +21,10 @@ export default function Hero() {
           </p>
 
           <div className="hero-actions anim-in" style={{ "--d": ".22s" }}>
-            <a href="#contact" className="btn btn-primary">
+            <Link to="/contact" className="btn btn-primary">
               <span>Contact Me</span>
               <UiIcons.ArrowRight />
-            </a>
+            </Link>
             <Link to="/projects" className="btn btn-ghost">
               <span>View Projects</span>
             </Link>

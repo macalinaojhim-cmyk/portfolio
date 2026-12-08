@@ -5,7 +5,7 @@ spacious hero, and a responsive bento-grid of content cards.
 
 **Stack:** React 18 + Vite 5 (plain JSX, no extra runtime dependencies)
 **Styling:** Hand-rolled CSS design system in `src/index.css` (light + dark themes)
-**Routing:** Lightweight history-based router (`src/lib/router.jsx`) — pages: `/` (Home dashboard), `/projects`, `/skills`, `/about`, `/education`
+**Routing:** Lightweight history-based router (`src/lib/router.jsx`) — pages: `/` (Home dashboard), `/projects`, `/skills`, `/about`, `/education`, `/contact`
 **Deployment:** GitHub Pages via `.github/workflows/deploy.yml` (serves the `develop` branch, `base: /portfolio/`; `scripts/postbuild.mjs` copies `index.html` → `404.html` so deep links and refreshes work)
 
 ## Structure
