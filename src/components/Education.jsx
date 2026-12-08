@@ -1,7 +1,9 @@
-import { education, profile } from "../data/portfolio.js";
-import { NavIcons } from "./Icons.jsx";
+import { education } from "../data/portfolio.js";
+import { Link } from "../lib/router.jsx";
+import { NavIcons, UiIcons } from "./Icons.jsx";
 import BentoCard from "./BentoCard.jsx";
 
+/** Home teaser card → full academic details on /education. */
 export default function Education() {
   return (
     <BentoCard
@@ -9,7 +11,7 @@ export default function Education() {
       icon={NavIcons.Education}
       title="Education"
       desc="My academic foundation."
-      className="span-4"
+      className="card-teaser span-4"
     >
       <div className="edu-block">
         <h3 className="edu-degree">{education.degree}</h3>
@@ -20,22 +22,10 @@ export default function Education() {
         </p>
       </div>
 
-      <div className="chip-row">
-        {education.focus.map((f) => (
-          <span className="chip" key={f}>
-            {f}
-          </span>
-        ))}
-      </div>
-
-      <dl className="spec-list">
-        {profile.specs.map((spec) => (
-          <div className="spec-row" key={spec.label}>
-            <dt>{spec.label}</dt>
-            <dd>{spec.value}</dd>
-          </div>
-        ))}
-      </dl>
+      <Link to="/education" className="btn btn-primary btn-sm card-link">
+        <span>View Details</span>
+        <UiIcons.ArrowRight />
+      </Link>
     </BentoCard>
   );
 }

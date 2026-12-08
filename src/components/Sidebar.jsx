@@ -1,18 +1,30 @@
 import { useEffect, useState } from "react";
 import { profile } from "../data/portfolio.js";
+import { Link, useRouter } from "../lib/router.jsx";
 import { BrandIcon, NavIcons, UiIcons } from "./Icons.jsx";
 import profilePhoto from "../assets/profile.jpg";
 
 export const NAV_LINKS = [
-  { href: "#home", label: "Home", icon: NavIcons.Home },
-  { href: "#projects", label: "Projects", icon: NavIcons.Projects },
-  { href: "#skills", label: "Skills", icon: NavIcons.Skills },
-  { href: "#about", label: "About", icon: NavIcons.About },
-  { href: "#education", label: "Education", icon: NavIcons.Education },
-  { href: "#contact", label: "Contact", icon: NavIcons.Contact },
+  { id: "home", to: "/", hash: "", label: "Home", icon: NavIcons.Home },
+  { id: "projects", to: "/projects", hash: "", label: "Projects", icon: NavIcons.Projects },
+  { id: "skills", to: "/skills", hash: "", label: "Skills", icon: NavIcons.Skills },
+  { id: "about", to: "/about", hash: "", label: "About", icon: NavIcons.About },
+  { id: "education", to: "/education", hash: "", label: "Education", icon: NavIcons.Education },
+  { id: "contact", to: "/", hash: "#contact", label: "Contact", icon: NavIcons.Contact },
 ];
 
-function SidebarContent({ active, onNavigate, theme, onToggleTheme }) {
+/* Route → active nav item (pages outside the Home scroll-spy). */
+const ROUTE_NAV = {
+  "/projects": "projects",
+  "/skills": "skills",
+  "/about": "about",
+  "/education": "education",
+};
+
+/* Home-page sections tracked by the scroll-spy (nav id → section element id). */
+const SPY_SECTIONS = ["home", "projects", "skills", "about", "education", "contact"];
+
+function SidebarContent({ activeId, onNavigate, theme, onToggleTheme }) {
   const year = new Date().getFullYear();
 
   return (
@@ -67,18 +79,19 @@ function SidebarContent({ active, onNavigate, theme, onToggleTheme }) {
           {NAV_LINKS.map((link) => {
             const Icon = link.icon;
             return (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  className={`nav-item${active === link.href ? " active" : ""}`}
+              <li key={link.id}>
+                <Link
+                  to={link.to}
+                  hash={link.hash}
+                  className={`nav-item${activeId === link.id ? " active" : ""}`}
                   onClick={onNavigate}
-                  aria-current={active === link.href ? "page" : undefined}
+                  aria-current={activeId === link.id ? "page" : undefined}
                 >
                   <span className="nav-item-icon">
                     <Icon />
                   </span>
                   <span>{link.label}</span>
-                </a>
+                </Link>
               </li>
             );
           })}
@@ -98,24 +111,30 @@ function SidebarContent({ active, onNavigate, theme, onToggleTheme }) {
 }
 
 export default function Sidebar({ theme, onToggleTheme }) {
+  const { route, tick } = useRouter();
   const [open, setOpen] = useState(false);
-  const [active, setActive] = useState("#home");
+  const [spyId, setSpyId] = useState("home");
 
-  /* Scroll-spy for the active navigation item */
+  /* Active item: route-based on the dedicated pages, scroll-spy on the Home page. */
+  const activeId = route === "/" ? spyId : ROUTE_NAV[route] || "home";
+
   useEffect(() => {
-    const sections = NAV_LINKS.map((l) => document.querySelector(l.href)).filter(Boolean);
+    if (route !== "/") return;
+    const sections = SPY_SECTIONS.map((id) => [id, document.getElementById(id)]).filter(
+      ([, el]) => el
+    );
     if (sections.length === 0) return;
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => {
-          if (e.isIntersecting) setActive("#" + e.target.id);
+          if (e.isIntersecting) setSpyId(e.target.id);
         });
       },
       { rootMargin: "-30% 0px -55% 0px" }
     );
-    sections.forEach((s) => io.observe(s));
+    sections.forEach(([, el]) => io.observe(el));
     return () => io.disconnect();
-  }, []);
+  }, [route, tick]);
 
   /* Lock body scroll while the mobile drawer is open */
   useEffect(() => {
@@ -140,7 +159,7 @@ export default function Sidebar({ theme, onToggleTheme }) {
       {/* Desktop fixed sidebar */}
       <aside className="sidebar" aria-label="Profile and navigation">
         <SidebarContent
-          active={active}
+          activeId={activeId}
           onNavigate={close}
           theme={theme}
           onToggleTheme={onToggleTheme}
@@ -149,10 +168,10 @@ export default function Sidebar({ theme, onToggleTheme }) {
 
       {/* Mobile top bar */}
       <header className="mobile-topbar">
-        <a href="#home" className="mobile-brand" onClick={close}>
+        <Link to="/" className="mobile-brand" onClick={close}>
           <img src={profilePhoto} alt="" width="34" height="34" />
           <span>{profile.name}</span>
-        </a>
+        </Link>
         <button
           type="button"
           className={`hamburger${open ? " open" : ""}`}
@@ -181,7 +200,7 @@ export default function Sidebar({ theme, onToggleTheme }) {
         aria-label="Navigation menu"
       >
         <SidebarContent
-          active={active}
+          activeId={activeId}
           onNavigate={close}
           theme={theme}
           onToggleTheme={onToggleTheme}
