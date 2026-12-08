@@ -5,7 +5,7 @@ spacious hero, and a responsive bento-grid of content cards.
 
 **Stack:** React 18 + Vite 5 (plain JSX, no extra runtime dependencies)
 **Styling:** Hand-rolled CSS design system in `src/index.css` (light + dark themes)
-**Routing:** Lightweight history-based router (`src/lib/router.jsx`) — pages: `/` (Home dashboard), `/projects`, `/skills`, `/about`, `/education`
+**Routing:** Lightweight history-based router (`src/lib/router.jsx`) — pages: `/` (Home dashboard), `/projects`, `/skills`, `/about`, `/education`, `/contact`
 **Deployment:** GitHub Pages via `.github/workflows/deploy.yml` (serves the `develop` branch, `base: /portfolio/`; `scripts/postbuild.mjs` copies `index.html` → `404.html` so deep links and refreshes work)
 
 ## Structure
@@ -57,3 +57,13 @@ npm run dev      # local dev server
 npm run build    # production build (outputs dist/)
 npm run preview  # preview the production build
 ```
+
+## Deploying
+
+**GitHub Pages (current):** push to `develop` — the Actions workflow builds and deploys automatically under `/portfolio/` (builds running inside GitHub Actions use the repo sub-path; `dist/404.html` provides the SPA fallback via `scripts/postbuild.mjs`).
+
+**Vercel (or any root-domain host):** import the repository — zero configuration needed.
+- Framework preset: **Vite** (auto-detected) · Build command: `npm run build` · Output: `dist`
+- The build uses base `/` outside GitHub Actions, so assets load from the domain root
+- `vercel.json` rewrites all routes to `index.html` so deep links like `/projects` work on refresh and direct URL access
+- Both platforms work side by side from the same codebase

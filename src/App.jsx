@@ -7,6 +7,7 @@ import ProjectsPage from "./pages/ProjectsPage.jsx";
 import SkillsPage from "./pages/SkillsPage.jsx";
 import AboutPage from "./pages/AboutPage.jsx";
 import EducationPage from "./pages/EducationPage.jsx";
+import ContactPage from "./pages/ContactPage.jsx";
 import Footer from "./components/Footer.jsx";
 
 const PAGES = {
@@ -15,6 +16,7 @@ const PAGES = {
   "/skills": SkillsPage,
   "/about": AboutPage,
   "/education": EducationPage,
+  "/contact": ContactPage,
 };
 
 const PAGE_TITLES = {
@@ -23,6 +25,7 @@ const PAGE_TITLES = {
   "/skills": "Skills — Jimboy Macalinao",
   "/about": "About — Jimboy Macalinao",
   "/education": "Education — Jimboy Macalinao",
+  "/contact": "Contact — Jimboy Macalinao",
 };
 
 function Shell() {

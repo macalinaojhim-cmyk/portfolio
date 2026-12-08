@@ -10,7 +10,7 @@ export const NAV_LINKS = [
   { id: "skills", to: "/skills", hash: "", label: "Skills", icon: NavIcons.Skills },
   { id: "about", to: "/about", hash: "", label: "About", icon: NavIcons.About },
   { id: "education", to: "/education", hash: "", label: "Education", icon: NavIcons.Education },
-  { id: "contact", to: "/", hash: "#contact", label: "Contact", icon: NavIcons.Contact },
+  { id: "contact", to: "/contact", hash: "", label: "Contact", icon: NavIcons.Contact },
 ];
 
 /* Route → active nav item (pages outside the Home scroll-spy). */
@@ -19,6 +19,7 @@ const ROUTE_NAV = {
   "/skills": "skills",
   "/about": "about",
   "/education": "education",
+  "/contact": "contact",
 };
 
 /* Home-page sections tracked by the scroll-spy (nav id → section element id). */
@@ -133,7 +134,22 @@ export default function Sidebar({ theme, onToggleTheme }) {
       { rootMargin: "-30% 0px -55% 0px" }
     );
     sections.forEach(([, el]) => io.observe(el));
-    return () => io.disconnect();
+
+    /* The last section sits at the page bottom and may never reach the
+       observer band — when scrolled all the way down, mark it active. */
+    const lastId = SPY_SECTIONS[SPY_SECTIONS.length - 1];
+    const onScroll = () => {
+      const atBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (atBottom) setSpyId(lastId);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    onScroll();
+
+    return () => {
+      io.disconnect();
+      window.removeEventListener("scroll", onScroll);
+    };
   }, [route, tick]);
 
   /* Lock body scroll while the mobile drawer is open */
