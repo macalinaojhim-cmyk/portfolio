@@ -638,6 +638,7 @@ html[data-theme="dark"] .btn-primary {
 /* ---------- Tools Strip & Marquee ---------- */
 .tools-strip {
   display: flex;
+  flex-direction: row;
   align-items: center;
   gap: 26px;
   padding: 18px 26px;
