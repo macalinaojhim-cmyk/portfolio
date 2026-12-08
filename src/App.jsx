@@ -1,30 +1,44 @@
 import { useEffect, useState } from "react";
-import { testimonials } from "./data/portfolio.js";
 import { store } from "./lib/storage.js";
-import Navbar from "./components/Navbar.jsx";
-import Hero from "./components/Hero.jsx";
-import Marquee from "./components/Marquee.jsx";
-import About from "./components/About.jsx";
-import Skills from "./components/Skills.jsx";
-import Projects from "./components/Projects.jsx";
-import Experience from "./components/Experience.jsx";
-import Testimonials from "./components/Testimonials.jsx";
-import Contact from "./components/Contact.jsx";
+import { RouterProvider, useRouter } from "./lib/router.jsx";
+import Sidebar from "./components/Sidebar.jsx";
+import Home from "./pages/Home.jsx";
+import ProjectsPage from "./pages/ProjectsPage.jsx";
+import SkillsPage from "./pages/SkillsPage.jsx";
+import AboutPage from "./pages/AboutPage.jsx";
+import EducationPage from "./pages/EducationPage.jsx";
 import Footer from "./components/Footer.jsx";
 
-export default function App() {
+const PAGES = {
+  "/": Home,
+  "/projects": ProjectsPage,
+  "/skills": SkillsPage,
+  "/about": AboutPage,
+  "/education": EducationPage,
+};
+
+const PAGE_TITLES = {
+  "/": "Jimboy Macalinao — Applied Mathematics & Software Development",
+  "/projects": "Projects — Jimboy Macalinao",
+  "/skills": "Skills — Jimboy Macalinao",
+  "/about": "About — Jimboy Macalinao",
+  "/education": "Education — Jimboy Macalinao",
+};
+
+function Shell() {
+  const { route, hash, tick } = useRouter();
+
   const [theme, setTheme] = useState(() => {
-    const saved = store.get("portfolio-theme");
+    const saved = store.get("portfolio-editorial-theme");
     if (saved) return saved;
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
+    return "light";
   });
 
   useEffect(() => {
     document.documentElement.setAttribute("data-theme", theme);
-    store.set("portfolio-theme", theme);
+    store.set("portfolio-editorial-theme", theme);
   }, [theme]);
 
-  // Scroll progress bar + back-to-top visibility
   const [progress, setProgress] = useState(0);
   const [showTop, setShowTop] = useState(false);
 
@@ -39,34 +53,62 @@ export default function App() {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  /* Route changes: scroll to the hash target (or to the top) and update the title. */
+  useEffect(() => {
+    const id = hash.replace(/^#/, "");
+    const el = id ? document.getElementById(id) : null;
+    if (el) {
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    } else {
+      window.scrollTo({ top: 0, behavior: "auto" });
+    }
+  }, [route, hash, tick]);
+
+  useEffect(() => {
+    document.title = PAGE_TITLES[route] || PAGE_TITLES["/"];
+  }, [route]);
+
+  const Page = PAGES[route] || Home;
+
   return (
-    <>
+    <div className="app-shell">
       <div className="scroll-progress" style={{ width: progress + "%" }} aria-hidden="true" />
 
-      <Navbar theme={theme} onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))} />
+      <Sidebar
+        theme={theme}
+        onToggleTheme={() => setTheme((t) => (t === "dark" ? "light" : "dark"))}
+      />
 
-      <main id="main">
-        <Hero />
-        <Marquee items={["JavaScript", "Python", "PHP", "Java", "React", "NumPy", "SQL", "Problem Solving"]} />
-        <About />
-        <Skills />
-        <Projects />
-        <Experience />
-        {testimonials.length > 0 && <Testimonials />}
-        <Contact />
+      <main id="main" className="main">
+        <Page />
+        <Footer />
       </main>
-
-      <Footer />
 
       <button
         className={`back-to-top${showTop ? " show" : ""}`}
         onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
         aria-label="Back to top"
       >
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
           <path d="M12 19V5m-7 7 7-7 7 7" />
         </svg>
       </button>
-    </>
+    </div>
+  );
+}
+
+export default function App() {
+  return (
+    <RouterProvider>
+      <Shell />
+    </RouterProvider>
   );
 }

@@ -1,35 +1,34 @@
 import { experience } from "../data/portfolio.js";
-import Reveal from "./Reveal.jsx";
+import { Link } from "../lib/router.jsx";
+import { NavIcons, UiIcons } from "./Icons.jsx";
+import BentoCard from "./BentoCard.jsx";
 
+/** Home teaser card → full experience details on /about#experience. */
 export default function Experience() {
   return (
-    <section id="experience" className="section section-alt">
-      <div className="container">
-        <div className="section-head reveal">
-          <span className="eyebrow">04 · Journey</span>
-          <h2>
-            Experience &amp; <span className="grad">growth</span>
-          </h2>
-        </div>
-
-        <div className="timeline">
-          {experience.map((item, i) => (
-            <Reveal className="timeline-item" key={item.role} delay={i * 0.08}>
-              <div className={`timeline-dot${item.current ? " current" : ""}`} aria-hidden="true"></div>
-              <div className="timeline-card">
-                <div className="t-head">
-                  <div>
-                    <h3>{item.role}</h3>
-                    <p className="company">{item.company}</p>
-                  </div>
-                  <span className="period">{item.period}</span>
-                </div>
-                <p>{item.desc}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
+    <BentoCard
+      id="experience"
+      icon={NavIcons.Experience}
+      title="Experience"
+      desc="Where I apply my skills in practice."
+      className="card-teaser span-4"
+    >
+      <div className="teaser-list">
+        {experience.map((item) => (
+          <div className="teaser-row" key={item.role}>
+            <div>
+              <p className="teaser-row-title">{item.role}</p>
+              <p className="teaser-row-sub">{item.company}</p>
+            </div>
+            <span className="teaser-row-num">{item.index}</span>
+          </div>
+        ))}
       </div>
-    </section>
+
+      <Link to="/about" hash="#experience" className="btn btn-primary btn-sm card-link">
+        <span>View Experience</span>
+        <UiIcons.ArrowRight />
+      </Link>
+    </BentoCard>
   );
 }
