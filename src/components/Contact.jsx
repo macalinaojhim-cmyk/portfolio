@@ -1,4 +1,5 @@
 import { contact, profile } from "../data/portfolio.js";
+import { Link } from "../lib/router.jsx";
 import { BrandIcon, NavIcons, UiIcons } from "./Icons.jsx";
 import BentoCard from "./BentoCard.jsx";
 
@@ -44,10 +45,10 @@ export default function Contact() {
               </a>
             ))}
           </div>
-          <a href={`mailto:${contact.email}`} className="btn btn-primary btn-sm">
+          <Link to="/contact" className="btn btn-primary btn-sm">
             <span>Get in Touch</span>
-            <UiIcons.Send />
-          </a>
+            <UiIcons.ArrowRight />
+          </Link>
         </div>
       </div>
     </BentoCard>
