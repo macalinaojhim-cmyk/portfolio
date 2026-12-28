@@ -20,7 +20,7 @@ const PAGES = {
 };
 
 const PAGE_TITLES = {
-  "/": "Jimboy Macalinao — Applied Mathematics & Software Development",
+  "/": "Jimboy Macalinao — BS Applied Mathematics Student | Full-Stack Developer",
   "/projects": "Projects — Jimboy Macalinao",
   "/skills": "Skills — Jimboy Macalinao",
   "/about": "About — Jimboy Macalinao",
@@ -58,10 +58,11 @@ function Shell() {
 
   /* Route changes: scroll to the hash target (or to the top) and update the title. */
   useEffect(() => {
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     const id = hash.replace(/^#/, "");
     const el = id ? document.getElementById(id) : null;
     if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
+      el.scrollIntoView({ behavior: reduced ? "auto" : "smooth", block: "start" });
     } else {
       window.scrollTo({ top: 0, behavior: "auto" });
     }
@@ -89,7 +90,14 @@ function Shell() {
 
       <button
         className={`back-to-top${showTop ? " show" : ""}`}
-        onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
+        onClick={() =>
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches
+              ? "auto"
+              : "smooth",
+          })
+        }
         aria-label="Back to top"
       >
         <svg
