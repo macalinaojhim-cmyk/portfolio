@@ -235,7 +235,7 @@ export const projects = [
     tags: ["React", "JavaScript", "PHP", "MySQL", "EOQ", "ROP"],
 
     code: "https://github.com/macalinaojhim-cmyk/inventory",
-    live: null,
+    live: "https://inventory-demo-flame.vercel.app/",
   },
 
   {
