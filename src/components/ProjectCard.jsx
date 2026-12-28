@@ -1,5 +1,38 @@
 import { UiIcons } from "./Icons.jsx";
 import Reveal from "./Reveal.jsx";
+import inventoryDashboard from "../assets/inventory-dashboard.jpg";
+
+// Authentic deployed-app screenshots, keyed by each project's `screenshot`
+// field in src/data/portfolio.js. Projects without an entry fall back to
+// their mathematical illustration (CaseStudyVisual).
+const SCREENSHOTS = {
+  "inventory-dashboard": {
+    src: inventoryDashboard,
+    alt: "Screenshot of the deployed Inventory Management System dashboard — total products, low-stock alerts, and recent products with EOQ, EOI, and reorder point values",
+    caption: "Deployed Inventory Management System — dashboard",
+  },
+};
+
+/**
+ * Primary project visual: the authentic app screenshot when one is
+ * available, otherwise the case-study diagram.
+ */
+export function ProjectVisual({ project }) {
+  const shot = project.screenshot ? SCREENSHOTS[project.screenshot] : null;
+  if (shot) {
+    return (
+      <img
+        className="project-screenshot"
+        src={shot.src}
+        alt={shot.alt}
+        width="648"
+        height="588"
+        loading="lazy"
+      />
+    );
+  }
+  return <CaseStudyVisual type={project.diagramType} title={project.title} />;
+}
 
 export function CaseStudyVisual({ type, title }) {
   if (type === "inventory") {
@@ -48,7 +81,7 @@ export function CaseStudyVisual({ type, title }) {
         {/* ROP Label */}
         <rect x="470" y="160" width="124" height="19" fill="#FBF9F5" stroke="#D96A2B" strokeWidth="1" />
         <text x="532" y="173" fill="#D96A2B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" textAnchor="middle">
-          ROP = d × L + SS
+          ROP = ⌊d × L⌋
         </text>
 
         {/* Lead Time Bracket */}
@@ -64,14 +97,11 @@ export function CaseStudyVisual({ type, title }) {
         <text x="50" y="188" fill="#D96A2B" fontSize="9.5" fontFamily="JetBrains Mono, monospace" textAnchor="end">
           ROP
         </text>
-        <text x="50" y="248" fill="#6E7480" fontSize="9.5" fontFamily="JetBrains Mono, monospace" textAnchor="end">
-          SS
-        </text>
 
         {/* Bottom mini status ledger */}
         <rect x="60" y="288" width="540" height="34" fill="#F3EFE7" stroke="#E6E0D4" strokeWidth="1" />
         <text x="74" y="309" fill="#16233F" fontSize="10" fontFamily="JetBrains Mono, monospace">
-          MODULES: CRUD STOCK LEDGER  ·  EOQ CALCULATOR  ·  ROP RESTOCK ALERTS  ·  MYSQL STORAGE
+          MODULES: CRUD STOCK LEDGER  ·  EOQ CALCULATOR  ·  ROP RESTOCK ALERTS  ·  POSTGRESQL STORAGE
         </text>
       </svg>
     );
@@ -208,7 +238,12 @@ function ProjectCard({ project, detailed = false }) {
 
       <div className="card-body">
         <figure className="project-visual">
-          <CaseStudyVisual type={project.diagramType} title={project.title} />
+          <ProjectVisual project={project} />
+          {project.screenshot && detailed && (
+            <figcaption className="project-visual-caption">
+              {SCREENSHOTS[project.screenshot].caption}
+            </figcaption>
+          )}
         </figure>
 
         <h3 className="project-title">{project.title}</h3>
@@ -236,6 +271,29 @@ function ProjectCard({ project, detailed = false }) {
           </div>
         )}
 
+        {detailed && project.features && (
+          <div className="case-features">
+            <h4 className="case-col-label">Key Features</h4>
+            <div className="chip-row">
+              {project.features.map((f) => (
+                <span className="chip" key={f}>
+                  {f}
+                </span>
+              ))}
+            </div>
+          </div>
+        )}
+
+        {detailed && project.screenshot && (
+          <figure className="project-visual project-supporting-visual">
+            <CaseStudyVisual type={project.diagramType} title={project.title} />
+            <figcaption className="project-visual-caption">
+              Supporting visual — the EOQ / ROP replenishment model behind the
+              dashboard indicators
+            </figcaption>
+          </figure>
+        )}
+
         <div className="chip-row">
           {project.tags.map((t) => (
             <span className="chip" key={t}>
@@ -251,8 +309,9 @@ function ProjectCard({ project, detailed = false }) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-primary btn-sm"
+              aria-label={`${project.liveLabel || "Live Application"} — ${project.title} (opens in a new tab)`}
             >
-              <span>Live Application</span>
+              <span>{project.liveLabel || "Live Application"}</span>
               <UiIcons.External />
             </a>
           )}
@@ -262,9 +321,22 @@ function ProjectCard({ project, detailed = false }) {
               target="_blank"
               rel="noopener noreferrer"
               className="btn btn-ghost btn-sm"
+              aria-label={`${project.codeLabel || "Source Code"} — ${project.title} (opens in a new tab)`}
             >
               <UiIcons.Code />
-              <span>Source Code</span>
+              <span>{project.codeLabel || "Source Code"}</span>
+            </a>
+          )}
+          {project.backendCode && (
+            <a
+              href={project.backendCode}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn btn-ghost btn-sm"
+              aria-label={`Backend Repository — ${project.title} (opens in a new tab)`}
+            >
+              <UiIcons.Code />
+              <span>Backend Repository</span>
             </a>
           )}
         </div>

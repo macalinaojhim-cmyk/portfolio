@@ -78,6 +78,12 @@ export const UiIcons = {
       <path d="m6 9 6 6 6-6" />
     </svg>
   ),
+  Download: () => (
+    <svg {...stroke} strokeWidth={2.2} aria-hidden="true">
+      <path d="M12 3v12m0 0 4-4m-4 4-4-4" />
+      <path d="M4 17v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" />
+    </svg>
+  ),
   ArrowRight: () => (
     <svg {...stroke} strokeWidth={2.2} aria-hidden="true">
       <path d="M5 12h14m-6-6 6 6-6 6" />
