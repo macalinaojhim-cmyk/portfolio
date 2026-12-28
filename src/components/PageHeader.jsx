@@ -6,17 +6,17 @@ import { UiIcons } from "./Icons.jsx";
 export default function PageHeader({ kicker, title, lead }) {
   return (
     <header className="page-hero">
-      <p className="hero-kicker anim-in" style={{ "--d": ".05s" }}>
+      <p className="hero-kicker anim-in" style={{ "--d": "0s" }}>
         <span className="kicker-dot" aria-hidden="true" />
         {kicker || profile.edition}
       </p>
-      <h1 className="page-title anim-in" style={{ "--d": ".1s" }}>
+      <h1 className="page-title anim-in" style={{ "--d": ".04s" }}>
         {title}
       </h1>
-      <p className="hero-lead anim-in" style={{ "--d": ".16s" }}>
+      <p className="hero-lead anim-in" style={{ "--d": ".08s" }}>
         {lead}
       </p>
-      <div className="hero-actions anim-in" style={{ "--d": ".22s" }}>
+      <div className="hero-actions anim-in" style={{ "--d": ".12s" }}>
         <Link to="/" hash="#contact" className="btn btn-primary">
           <span>Contact Me</span>
           <UiIcons.ArrowRight />

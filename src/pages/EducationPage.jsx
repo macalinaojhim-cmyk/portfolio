@@ -69,6 +69,13 @@ export default function EducationPage() {
             <h3 className="experience-role">{ojt.role}</h3>
             <p className="experience-company">{ojt.company}</p>
             <p className="experience-desc">{ojt.desc}</p>
+            {ojt.contributions && (
+              <ul className="case-contributions-list experience-contributions">
+                {ojt.contributions.map((c) => (
+                  <li key={c}>{c}</li>
+                ))}
+              </ul>
+            )}
           </article>
         </BentoCard>
       </div>

@@ -2,7 +2,7 @@ import { projects } from "../data/portfolio.js";
 import { Link } from "../lib/router.jsx";
 import { NavIcons, UiIcons } from "./Icons.jsx";
 import BentoCard from "./BentoCard.jsx";
-import { CaseStudyVisual } from "./ProjectCard.jsx";
+import { ProjectVisual } from "./ProjectCard.jsx";
 
 /**
  * Home teaser card: compact previews of selected projects,
@@ -22,7 +22,7 @@ export default function Projects() {
       <div className="teaser-thumbs">
         {featured.map((p) => (
           <figure className="teaser-thumb" key={p.id}>
-            <CaseStudyVisual type={p.diagramType} title={p.title} />
+            <ProjectVisual project={p} />
             <figcaption>{p.title}</figcaption>
           </figure>
         ))}

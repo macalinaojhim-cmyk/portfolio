@@ -49,6 +49,25 @@ src/
 All text, links, projects, skills, and experience live in `src/data/portfolio.js`.
 Update that file to change the site — components render straight from it.
 
+## Résumé (Download CV)
+
+There is currently **no résumé PDF in this repository**, so the homepage does not
+render a Download CV button (no placeholder/broken links). To enable it:
+
+1. Add the PDF as `public/Jimboy-Macalinao-CV.pdf`.
+2. Set `resumeUrl` in `src/data/portfolio.js` to `"/Jimboy-Macalinao-CV.pdf"`.
+
+The button then appears next to “Contact Me” / “View Projects” in the hero,
+using the existing button styles.
+
+## Project screenshots
+
+The Inventory Management System card uses an authentic screenshot of the deployed
+app dashboard (`src/assets/inventory-dashboard.jpg`), cropped from the responsive
+audit images in the frontend repository
+(`macalinaojhim-cmyk/inventory`, `client/docs/responsive/`). The EOQ/ROP
+mathematical illustration remains in the detailed case study as a supporting visual.
+
 ## Development
 
 ```bash

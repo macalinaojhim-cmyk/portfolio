@@ -9,18 +9,18 @@ export default function Hero() {
       <div className="hero-grid">
         {/* Headline block */}
         <div className="hero-copy">
-          <p className="hero-kicker anim-in" style={{ "--d": ".05s" }}>
+          <p className="hero-kicker anim-in" style={{ "--d": "0s" }}>
             <span className="kicker-dot" aria-hidden="true" />
             {profile.edition}
           </p>
-          <h1 className="hero-headline anim-in" style={{ "--d": ".1s" }}>
+          <h1 className="hero-headline anim-in" style={{ "--d": ".04s" }}>
             {profile.heroHeadline}
           </h1>
-          <p className="hero-lead anim-in" style={{ "--d": ".16s" }}>
+          <p className="hero-lead anim-in" style={{ "--d": ".08s" }}>
             {profile.heroDesc} {profile.heroLead}
           </p>
 
-          <div className="hero-actions anim-in" style={{ "--d": ".22s" }}>
+          <div className="hero-actions anim-in" style={{ "--d": ".12s" }}>
             <a href="#contact" className="btn btn-primary">
               <span>Contact Me</span>
               <UiIcons.ArrowRight />
@@ -28,16 +28,27 @@ export default function Hero() {
             <Link to="/projects" className="btn btn-ghost">
               <span>View Projects</span>
             </Link>
+            {profile.resumeUrl && (
+              <a
+                href={profile.resumeUrl}
+                download
+                className="btn btn-ghost"
+                aria-label={`Download CV of ${profile.name} (PDF)`}
+              >
+                <UiIcons.Download />
+                <span>Download CV</span>
+              </a>
+            )}
           </div>
 
-          <p className="availability anim-in" style={{ "--d": ".28s" }}>
+          <p className="availability anim-in" style={{ "--d": ".16s" }}>
             <span className="status-dot" aria-hidden="true" />
             {profile.availability}
           </p>
         </div>
 
         {/* At-a-glance stats card */}
-        <aside className="hero-stats card anim-in" style={{ "--d": ".24s" }} aria-label="Portfolio at a glance">
+        <aside className="hero-stats card anim-in" style={{ "--d": ".14s" }} aria-label="Portfolio at a glance">
           <header className="card-head">
             <span className="card-icon" aria-hidden="true">
               <UiIcons.Code />
@@ -50,7 +61,7 @@ export default function Hero() {
           <div className="stats-grid">
             {profile.stats.map((s) => (
               <div className="stat-cell" key={s.label}>
-                <Counter value={s.value} suffix={s.suffix} />
+                <Counter value={s.value} suffix={s.suffix} animate={s.animate !== false} />
                 <span className="stat-label">{s.label}</span>
               </div>
             ))}

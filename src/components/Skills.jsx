@@ -15,8 +15,8 @@ export default function Skills() {
     >
       <div className="chip-row">
         {skills.map((s) => (
-          <span className="chip" key={s.name}>
-            {s.name}
+          <span className="chip" key={s}>
+            {s}
           </span>
         ))}
       </div>

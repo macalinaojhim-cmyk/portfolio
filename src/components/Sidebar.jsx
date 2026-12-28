@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { profile } from "../data/portfolio.js";
 import { Link, useRouter } from "../lib/router.jsx";
 import { BrandIcon, NavIcons, UiIcons } from "./Icons.jsx";
@@ -114,6 +114,24 @@ export default function Sidebar({ theme, onToggleTheme }) {
   const { route, tick } = useRouter();
   const [open, setOpen] = useState(false);
   const [spyId, setSpyId] = useState("home");
+  const burgerRef = useRef(null);
+  const drawerRef = useRef(null);
+
+  /* Closing the drawer returns keyboard focus to the hamburger button. */
+  const close = () => {
+    setOpen(false);
+    burgerRef.current?.focus();
+  };
+
+  const toggleDrawer = () => {
+    if (open) close();
+    else setOpen(true);
+  };
+
+  /* Move focus into the drawer when it opens (it is a modal dialog). */
+  useEffect(() => {
+    if (open) drawerRef.current?.focus();
+  }, [open]);
 
   /* Active item: route-based on the dedicated pages, scroll-spy on the Home page. */
   const activeId = route === "/" ? spyId : ROUTE_NAV[route] || "home";
@@ -144,6 +162,39 @@ export default function Sidebar({ theme, onToggleTheme }) {
     };
   }, [open]);
 
+  /*
+   * While the drawer is open: Escape closes it (returning focus to the
+   * hamburger), and Tab is trapped inside the dialog so keyboard focus
+   * cannot escape to the page behind it.
+   */
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        close();
+        return;
+      }
+      if (e.key !== "Tab" || !drawerRef.current) return;
+      const focusable = [
+        ...drawerRef.current.querySelectorAll('a[href], button:not([disabled])'),
+      ];
+      if (focusable.length === 0) return;
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (e.shiftKey && (document.activeElement === first || document.activeElement === drawerRef.current)) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+    // `close` only uses refs/setState, so re-subscribing on `open` is enough.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open]);
+
   /* Close the drawer if the viewport grows to desktop */
   useEffect(() => {
     const mq = window.matchMedia("(min-width: 1024px)");
@@ -151,8 +202,6 @@ export default function Sidebar({ theme, onToggleTheme }) {
     mq.addEventListener("change", onChange);
     return () => mq.removeEventListener("change", onChange);
   }, []);
-
-  const close = () => setOpen(false);
 
   return (
     <>
@@ -174,8 +223,9 @@ export default function Sidebar({ theme, onToggleTheme }) {
         </Link>
         <button
           type="button"
+          ref={burgerRef}
           className={`hamburger${open ? " open" : ""}`}
-          onClick={() => setOpen((o) => !o)}
+          onClick={toggleDrawer}
           aria-label="Toggle navigation menu"
           aria-expanded={open}
           aria-controls="mobile-drawer"
@@ -198,6 +248,17 @@ export default function Sidebar({ theme, onToggleTheme }) {
         role="dialog"
         aria-modal="true"
         aria-label="Navigation menu"
+        aria-hidden={!open}
+        tabIndex={-1}
+        // React 18 does not render the boolean `inert` prop, so toggle the
+        // attribute imperatively: a closed drawer must not be focusable.
+        // (CSS `visibility: hidden` provides the same guarantee visually.)
+        ref={(el) => {
+          drawerRef.current = el;
+          if (!el) return;
+          if (open) el.removeAttribute("inert");
+          else el.setAttribute("inert", "");
+        }}
       >
         <SidebarContent
           activeId={activeId}

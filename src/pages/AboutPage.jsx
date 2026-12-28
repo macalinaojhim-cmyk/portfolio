@@ -14,6 +14,13 @@ function ExperienceItem({ item }) {
       <h3 className="experience-role">{item.role}</h3>
       <p className="experience-company">{item.company}</p>
       <p className="experience-desc">{item.desc}</p>
+      {item.contributions && (
+        <ul className="case-contributions-list experience-contributions">
+          {item.contributions.map((c) => (
+            <li key={c}>{c}</li>
+          ))}
+        </ul>
+      )}
     </article>
   );
 }
