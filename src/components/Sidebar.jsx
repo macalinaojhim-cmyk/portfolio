@@ -13,17 +13,16 @@ export const NAV_LINKS = [
   { id: "contact", to: "/contact", hash: "", label: "Contact", icon: NavIcons.Contact },
 ];
 
-/* Route → active nav item (pages outside the Home scroll-spy). */
+/* Route → active nav item. The active state is driven strictly by the
+   current route (including the Home page), never by scroll position. */
 const ROUTE_NAV = {
+  "/": "home",
   "/projects": "projects",
   "/skills": "skills",
   "/about": "about",
   "/education": "education",
   "/contact": "contact",
 };
-
-/* Home-page sections tracked by the scroll-spy (nav id → section element id). */
-const SPY_SECTIONS = ["home", "projects", "skills", "about", "education", "contact"];
 
 function SidebarContent({ activeId, onNavigate, theme, onToggleTheme }) {
   const year = new Date().getFullYear();
@@ -112,9 +111,8 @@ function SidebarContent({ activeId, onNavigate, theme, onToggleTheme }) {
 }
 
 export default function Sidebar({ theme, onToggleTheme }) {
-  const { route, tick } = useRouter();
+  const { route } = useRouter();
   const [open, setOpen] = useState(false);
-  const [spyId, setSpyId] = useState("home");
   const burgerRef = useRef(null);
   const drawerRef = useRef(null);
 
@@ -134,41 +132,10 @@ export default function Sidebar({ theme, onToggleTheme }) {
     if (open) drawerRef.current?.focus();
   }, [open]);
 
-  /* Active item: route-based on the dedicated pages, scroll-spy on the Home page. */
-  const activeId = route === "/" ? spyId : ROUTE_NAV[route] || "home";
-
-  useEffect(() => {
-    if (route !== "/") return;
-    const sections = SPY_SECTIONS.map((id) => [id, document.getElementById(id)]).filter(
-      ([, el]) => el
-    );
-    if (sections.length === 0) return;
-    const io = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) setSpyId(e.target.id);
-        });
-      },
-      { rootMargin: "-30% 0px -55% 0px" }
-    );
-    sections.forEach(([, el]) => io.observe(el));
-
-    /* The last section sits at the page bottom and may never reach the
-       observer band — when scrolled all the way down, mark it active. */
-    const lastId = SPY_SECTIONS[SPY_SECTIONS.length - 1];
-    const onScroll = () => {
-      const atBottom =
-        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
-      if (atBottom) setSpyId(lastId);
-    };
-    window.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
-
-    return () => {
-      io.disconnect();
-      window.removeEventListener("scroll", onScroll);
-    };
-  }, [route, tick]);
+  /* Active item: driven strictly by the current route. Home stays highlighted
+     on "/", and each dedicated page highlights its own nav item. Scrolling
+     never changes the active state. */
+  const activeId = ROUTE_NAV[route] || "home";
 
   /* Lock body scroll while the mobile drawer is open */
   useEffect(() => {
