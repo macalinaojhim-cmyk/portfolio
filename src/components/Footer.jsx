@@ -6,10 +6,10 @@ export default function Footer() {
   return (
     <footer className="footer">
       <p>
-        © {year} {profile.name} · {profile.fullLocation}
+        © {year} {profile.name}
       </p>
       <p className="footer-note">
-        Set in Space Grotesk, Inter &amp; JetBrains Mono. Built with React + Vite.
+        Built with React + Vite.
       </p>
     </footer>
   );

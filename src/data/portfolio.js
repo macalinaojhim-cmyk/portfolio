@@ -24,7 +24,7 @@ export const profile = {
   // Résumé PDF (optional): drop the file in `public/` (e.g. `public/Jimboy-Macalinao-CV.pdf`)
   // and set this to its path (e.g. "/Jimboy-Macalinao-CV.pdf") to enable the Download CV button.
   // Left null until a résumé file is provided — no placeholder/broken link is rendered.
-  resumeUrl: null,
+  resumeUrl: "/Jimboy-Macalinao-CV.pdf",
 
   location: "Camarines Norte, Philippines",
   fullLocation: "Mercedes, Camarines Norte, Philippines",
