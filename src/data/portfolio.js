@@ -130,7 +130,6 @@ export const marquee = [
   "Vite",
   "JWT Authentication",
   "Operations Research",
-  "EOQ & ROP",
 ];
 
 // CATEGORIZED SKILLS (existing card design on /skills — no proficiency percentages)
